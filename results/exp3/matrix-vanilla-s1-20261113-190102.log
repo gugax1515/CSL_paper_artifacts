@@ -1,0 +1,20 @@
+matrix: kernel=vanilla profile=s1 boots=5 cells=2 seconds_run=180 gap=5 seed=744391731 dry_run=0
+estimated time: 35 min   (Fri Nov 13 07:01:02 PM UTC 2026)
+cells: vr:1:10000:1000:one:s1 vn:1:10000:1000:one:s1
+warmup   vr:1:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp3/vr/vanilla-s1-vr-1-one-T10000-20261113-190104  0 warnings
+--- round 1 order: vn:1:10000:1000:one:s1 vr:1:10000:1000:one:s1
+r1 vn:1:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp3/vn/vanilla-s1-vn-1-one-T10000-20261113-190429  0 warnings
+r1 vr:1:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp3/vr/vanilla-s1-vr-1-one-T10000-20261113-190754  0 warnings
+--- round 2 order: vr:1:10000:1000:one:s1 vn:1:10000:1000:one:s1
+r2 vr:1:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp3/vr/vanilla-s1-vr-1-one-T10000-20261113-191118  0 warnings
+r2 vn:1:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp3/vn/vanilla-s1-vn-1-one-T10000-20261113-191443  0 warnings
+--- round 3 order: vr:1:10000:1000:one:s1 vn:1:10000:1000:one:s1
+r3 vr:1:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp3/vr/vanilla-s1-vr-1-one-T10000-20261113-191808  0 warnings
+r3 vn:1:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp3/vn/vanilla-s1-vn-1-one-T10000-20261113-192132  0 warnings
+--- round 4 order: vn:1:10000:1000:one:s1 vr:1:10000:1000:one:s1
+r4 vn:1:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp3/vn/vanilla-s1-vn-1-one-T10000-20261113-192457  0 warnings
+r4 vr:1:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp3/vr/vanilla-s1-vr-1-one-T10000-20261113-192822  0 warnings
+--- round 5 order: vr:1:10000:1000:one:s1 vn:1:10000:1000:one:s1
+r5 vr:1:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp3/vr/vanilla-s1-vr-1-one-T10000-20261113-193147  0 warnings
+r5 vn:1:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp3/vn/vanilla-s1-vn-1-one-T10000-20261113-193511  0 warnings
+done Fri Nov 13 07:38:34 PM UTC 2026

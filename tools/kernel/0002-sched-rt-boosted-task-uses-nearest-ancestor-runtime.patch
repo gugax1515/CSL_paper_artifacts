@@ -1,0 +1,131 @@
+From: student draft (not sent, not reviewed by the HCBS authors)
+Subject: [PATCH 2/2] sched/rt: a PI-boosted normal task of a runtime-0 group runs on the nearest ancestor with runtime
+
+Problem (the same hole that froze the multi branch under systemd + PREEMPT_RT): a
+SCHED_OTHER task that priority inheritance boosts into the RT class is queued on
+the rt_rq of its group's active context. If the server of that context has no
+runtime on the CPU (an explicit "0 P" group, or a context whose runtime is all
+given to its children), the server never starts and the task never runs, so the RT
+task waiting for its lock stalls. Observed on 8e01a4d86 (with and without patch 1/2):
+explicit "0 100000" group, boosted owner state=R, cpu-time=0 ms, three FIFO waiters,
+a lock chain and a migrated owner stall. A max group, a budget group and a
+SCHED_DEADLINE waiter are unaffected.
+
+Change (three pieces, one idea):
+ a. rt_boost_context(): from a context, walk to the nearest ancestor context whose
+    server has runtime on this CPU, or the root rt_rq if there is none (the
+    ancestors' dl_runtime_lock are taken one at a time, none held while walking).
+ b. switching_to_rt(): for a task that is not in an RT policy (a boosted normal
+    task), use rt_boost_context() to pick the rt_rq. A real RT task is still refused
+    in a runtime-0 group (EPERM at sched_setscheduler, as before).
+ c. set_task_rq(): the same for a boosted task that migrates to another CPU or
+    cgroup; the group's lock is released before rt_boost_context() is called.
+    (An earlier version nested the locks and lockdep reported "possible recursive
+    locking detected" in set_task_cpu -> rt_boost_context; this version does not.)
+
+Tested (QEMU, one run each): pi-test explicit zero 99 ms (parent = root); nested
+explicit zero under a 20 ms parent 419 ms, i.e. on the parent's budget (a 20 ms group:
+420 ms); pi2-rtcg battery 25 of 25 acquired incl. three waiters, chain, owner moved to
+the root / a budget group / another zero group (refused), and migration 400 ms.
+Debug kernel (PROVE_LOCKING, DEBUG_RT_MUTEXES, DEBUG_SPINLOCK, DEBUG_ATOMIC_SLEEP,
+DEBUG_LIST, KASAN): 0 lockdep/KASAN/BUG/WARNING lines in pi3, pi2-rtcg, gates 1b/1c/2
+and five systemd boots. Lockdep reports a class once and the battery does not cover
+every path through set_task_rq(); this is a candidate for discussion, the preferred
+direction (refuse an explicit zero, or delegate) is a question to the authors.
+Applies on top of PATCH 1/2.
+---
+--- a/kernel/sched/rt.c
++++ b/kernel/sched/rt.c
+@@ -2105,16 +2105,51 @@
+ }
+ 
+ #ifdef CONFIG_RT_GROUP_SCHED
++/*
++ * A normal task that priority inheritance boosts into the RT class must be
++ * able to run, or the RT task that waits for its lock is blocked behind it.
++ * If the server of the group's context has no runtime on this CPU (an explicit
++ * runtime of 0, or all of it given to the children), delegate the boosted task
++ * to the nearest ancestor context whose server has runtime, or to the root.
++ */
++struct task_group *rt_boost_context(struct task_group *ctx, int cpu)
++{
++	struct task_group *tg = ctx;
++
++	while (tg != &root_task_group) {
++		struct sched_dl_entity *dl_se = tg->dl_se ? tg->dl_se[cpu] : NULL;
++
++		if (dl_se && READ_ONCE(dl_se->dl_runtime))
++			return tg;
++
++		tg = tg->parent;
++		if (!tg)
++			break;
++
++		scoped_guard(raw_spinlock_irqsave, dl_bw_lock_of_tg(tg))
++			tg = dl_bandwidth_read(tg)->active_context;
++	}
++
++	return &root_task_group;
++}
++
+ static void switching_to_rt(struct rq *rq, struct task_struct *p)
+ {
+ 	struct task_group *tg = p->sched_task_group;
++	struct task_group *ctx;
+ 	int cpu = rq->cpu;
+ 
+ 	if (!rt_group_sched_enabled() || tg == &root_task_group)
+ 		return;
+ 
+-	guard(raw_spinlock_irqsave)(dl_bw_lock_of_tg(tg));
+-	p->rt.rt_rq = dl_bandwidth_read(tg)->active_context->rt_rq[cpu];
++	scoped_guard(raw_spinlock_irqsave, dl_bw_lock_of_tg(tg))
++		ctx = dl_bandwidth_read(tg)->active_context;
++
++	/* Only a boosted normal task: a real RT task is refused in a runtime-0 group */
++	if (!rt_policy(p->policy))
++		ctx = rt_boost_context(ctx, cpu);
++
++	p->rt.rt_rq = ctx->rt_rq[cpu];
+ }
+ #else
+ static void switching_to_rt(struct rq *rq, struct task_struct *p) {}
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -2385,6 +2385,10 @@
+ }
+ #endif
+ 
++#ifdef CONFIG_RT_GROUP_SCHED
++extern struct task_group *rt_boost_context(struct task_group *ctx, int cpu);
++#endif
++
+ /* Change a task's cfs_rq and parent entity if it moves across CPUs/groups */
+ static inline void set_task_rq(struct task_struct *p, unsigned int cpu)
+ {
+@@ -2400,11 +2404,23 @@
+ #endif
+ 
+ #ifdef CONFIG_RT_GROUP_SCHED
++	struct task_group *ctx;
++
+ 	if (!rt_group_sched_enabled())
+ 		tg = &root_task_group;
+ 
+-	guard(raw_spinlock_irqsave)(&tg->dl_bandwidth.dl_runtime_lock);
+-	p->rt.rt_rq  = tg->dl_bandwidth.active_context->rt_rq[cpu];
++	scoped_guard(raw_spinlock_irqsave, &tg->dl_bandwidth.dl_runtime_lock)
++		ctx = tg->dl_bandwidth.active_context;
++	/*
++	 * A normal task boosted by priority inheritance must find runtime on
++	 * its new CPU too (patch 3). No lock is held here: rt_boost_context()
++	 * takes the ancestors' dl_runtime_lock one at a time, and nesting two
++	 * locks of the same class under the group's lock made lockdep report
++	 * "possible recursive locking" (set_task_cpu -> rt_boost_context).
++	 */
++	if (p->prio < MAX_RT_PRIO && !rt_policy(p->policy) && !dl_policy(p->policy))
++		ctx = rt_boost_context(ctx, cpu);
++	p->rt.rt_rq  = ctx->rt_rq[cpu];
+ 	p->dl.dl_rq  = &cpu_rq(cpu)->dl;
+ #endif /* CONFIG_RT_GROUP_SCHED */
+ }

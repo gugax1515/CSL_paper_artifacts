@@ -1,0 +1,9 @@
+kernel=hcbs profile=s2 victim=vr hogs=1 vcpus=3 mem=1G
+period_us=10000 work_us=1000 seconds=180 hog_cgroups=one runner=exp3/e3_q50p100.sh launcher=run_vm_v3.sh timeout=240
+image=/home/user/kbuilds/hcbs/bzImage sha256=8d63082ca00ce7c6449776336d271d066d361dee7552b69cde21a3a7350f9353
+append=console=ttyS0 panic=-1 rdinit=/init tsc=reliable hugepages=64 isolcpus=1,2 nohz_full=1,2 rcu_nocbs=1,2
+qemu-system-x86_64 -enable-kvm -cpu host -smp 3 -m 1G -nographic -no-reboot -nic none -name vm,debug-threads=on -kernel /home/user/kbuilds/hcbs/bzImage -initrd /tmp/tmp.ESQBKxjNhu/initramfs.cpio.gz -append console=ttyS0 panic=-1 rdinit=/init tsc=reliable hugepages=64 isolcpus=1,2 nohz_full=1,2 rcu_nocbs=1,2 -pidfile /tmp/tmp.ESQBKxjNhu/qemu.pid
+pin: vCPU 0 (tid 59756) -> host CPU 1
+pin: vCPU 1 (tid 59757) -> host CPU 2
+pin: vCPU 2 (tid 59758) -> host CPU 3
+qemu exit code 0

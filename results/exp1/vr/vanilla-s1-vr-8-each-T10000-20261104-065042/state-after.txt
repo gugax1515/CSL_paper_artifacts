@@ -1,0 +1,166 @@
+== uptime 182.33
+== /proc/sys/kernel/sched_*
+/proc/sys/kernel/sched_autogroup_enabled 1
+/proc/sys/kernel/sched_cfs_bandwidth_slice_us 5000
+/proc/sys/kernel/sched_deadline_period_max_us 4194304
+/proc/sys/kernel/sched_deadline_period_min_us 100
+/proc/sys/kernel/sched_energy_aware 
+/proc/sys/kernel/sched_rr_timeslice_ms 100
+/proc/sys/kernel/sched_rt_period_us 1000000
+/proc/sys/kernel/sched_rt_runtime_us 1000000
+/proc/sys/kernel/sched_schedstats 0
+/proc/sys/kernel/sched_util_clamp_max 1024
+/proc/sys/kernel/sched_util_clamp_min 1024
+/proc/sys/kernel/sched_util_clamp_min_rt_default 1024
+== debugfs sched: runtime, period and base_slice_ns files (fair server and others)
+/sys/kernel/debug/sched/base_slice_ns 1400000
+/sys/kernel/debug/sched/fair_server/cpu0/period 1000000000
+/sys/kernel/debug/sched/fair_server/cpu0/runtime 50000000
+/sys/kernel/debug/sched/fair_server/cpu1/period 1000000000
+/sys/kernel/debug/sched/fair_server/cpu1/runtime 50000000
+/sys/kernel/debug/sched/fair_server/cpu2/period 1000000000
+/sys/kernel/debug/sched/fair_server/cpu2/runtime 50000000
+== PSI cpu
+some avg10=99.00 avg60=94.13 avg300=45.84 total=180333307
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+== /proc/stat cpu lines (jiffies: user nice system idle iowait irq softirq steal)
+cpu  16968 0 1353 36330 3 0 0 6 0 0
+cpu0 26 0 181 18014 3 0 0 2 0 0
+cpu1 0 0 0 18216 0 0 0 1 0 0
+cpu2 16941 0 1171 100 0 0 0 2 0 0
+== root cgroup
+== settings victim
+cpuset.cpus: 2 
+cpu.weight: 1000 
+cpu.max: max 100000 
+== cpu.stat victim
+usage_usec 18333238
+user_usec 8826807
+system_usec 9506431
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker1
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker1
+usage_usec 20356853
+user_usec 20079057
+system_usec 277796
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1813
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker2
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker2
+usage_usec 20357144
+user_usec 20079333
+system_usec 277810
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1813
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker3
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker3
+usage_usec 20356756
+user_usec 20080960
+system_usec 275795
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1813
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker4
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker4
+usage_usec 20358238
+user_usec 20080465
+system_usec 277772
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1813
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker5
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker5
+usage_usec 20358164
+user_usec 20080419
+system_usec 277744
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1813
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker6
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker6
+usage_usec 20359378
+user_usec 20081584
+system_usec 277793
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1814
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker7
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker7
+usage_usec 20359664
+user_usec 20083900
+system_usec 275764
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1813
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker8
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker8
+usage_usec 20360133
+user_usec 20083383
+system_usec 276749
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1813
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0

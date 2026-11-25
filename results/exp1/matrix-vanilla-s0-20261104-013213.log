@@ -1,0 +1,91 @@
+matrix: kernel=vanilla profile=s0 boots=5 cells=14 seconds_run=180 gap=5 seed=171246921 dry_run=0
+estimated time: 230 min   (Wed Nov  4 01:32:13 AM UTC 2026)
+cells: vn:4:10000:1000:each:s0 vn:8:10000:1000:each:s0 vn:16:10000:1000:each:s0 vn:4:10000:1000:each:s1 vn:8:10000:1000:each:s1 vn:16:10000:1000:each:s1 vn:4:10000:1000:each:s2 vn:8:10000:1000:each:s2 vn:16:10000:1000:each:s2 vn:4:10000:1000:each:s3 vn:8:10000:1000:each:s3 vn:16:10000:1000:each:s3 vn:16:10000:1000:one:s0 vn:16:10000:1000:one:s1
+warmup   vn:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-4-each-T10000-20261104-013215  0 warnings
+--- round 1 order: vn:8:10000:1000:each:s3 vn:8:10000:1000:each:s1 vn:8:10000:1000:each:s0 vn:16:10000:1000:one:s0 vn:4:10000:1000:each:s2 vn:16:10000:1000:each:s3 vn:16:10000:1000:one:s1 vn:16:10000:1000:each:s1 vn:8:10000:1000:each:s2 vn:4:10000:1000:each:s3 vn:16:10000:1000:each:s0 vn:16:10000:1000:each:s2 vn:4:10000:1000:each:s1 vn:4:10000:1000:each:s0
+r1 vn:8:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-8-each-T10000-20261104-013535  0 warnings
+r1 vn:8:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-8-each-T10000-20261104-013854  0 warnings
+r1 vn:8:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-8-each-T10000-20261104-014213  0 warnings
+r1 vn:16:10000:1000:one:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-16-one-T10000-20261104-014533  0 warnings
+r1 vn:4:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-4-each-T10000-20261104-014851  1 warnings
+    WARNING: could not decode /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-4-each-T10000-20261104-014851/ot-loop.csv.gz.b64 (truncated serial dump?)
+r1 vn:16:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-16-each-T10000-20261104-015211  0 warnings
+r1 vn:16:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-16-one-T10000-20261104-015531  0 warnings
+r1 vn:16:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-16-each-T10000-20261104-015850  0 warnings
+r1 vn:8:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-8-each-T10000-20261104-020210  1 warnings
+    WARNING: could not decode /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-8-each-T10000-20261104-020210/ot-loop.csv.gz.b64 (truncated serial dump?)
+r1 vn:4:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-4-each-T10000-20261104-020530  0 warnings
+r1 vn:16:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-16-each-T10000-20261104-020849  0 warnings
+r1 vn:16:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-16-each-T10000-20261104-021208  0 warnings
+r1 vn:4:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-4-each-T10000-20261104-021527  0 warnings
+r1 vn:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-4-each-T10000-20261104-021846  0 warnings
+--- round 2 order: vn:16:10000:1000:each:s0 vn:8:10000:1000:each:s2 vn:16:10000:1000:one:s1 vn:16:10000:1000:one:s0 vn:16:10000:1000:each:s1 vn:4:10000:1000:each:s1 vn:8:10000:1000:each:s0 vn:4:10000:1000:each:s0 vn:16:10000:1000:each:s2 vn:8:10000:1000:each:s1 vn:16:10000:1000:each:s3 vn:4:10000:1000:each:s2 vn:8:10000:1000:each:s3 vn:4:10000:1000:each:s3
+r2 vn:16:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-16-each-T10000-20261104-022205  0 warnings
+r2 vn:8:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-8-each-T10000-20261104-022524  1 warnings
+    WARNING: could not decode /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-8-each-T10000-20261104-022524/ot-loop.csv.gz.b64 (truncated serial dump?)
+r2 vn:16:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-16-one-T10000-20261104-022845  0 warnings
+r2 vn:16:10000:1000:one:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-16-one-T10000-20261104-023203  0 warnings
+r2 vn:16:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-16-each-T10000-20261104-023521  0 warnings
+r2 vn:4:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-4-each-T10000-20261104-023841  0 warnings
+r2 vn:8:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-8-each-T10000-20261104-024200  1 warnings
+    WARNING: could not decode /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-8-each-T10000-20261104-024200/ot-loop.csv.gz.b64 (truncated serial dump?)
+r2 vn:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-4-each-T10000-20261104-024520  0 warnings
+r2 vn:16:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-16-each-T10000-20261104-024840  0 warnings
+r2 vn:8:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-8-each-T10000-20261104-025159  0 warnings
+r2 vn:16:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-16-each-T10000-20261104-025517  0 warnings
+r2 vn:4:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-4-each-T10000-20261104-025837  0 warnings
+r2 vn:8:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-8-each-T10000-20261104-030157  0 warnings
+r2 vn:4:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-4-each-T10000-20261104-030516  0 warnings
+--- round 3 order: vn:16:10000:1000:each:s1 vn:8:10000:1000:each:s1 vn:4:10000:1000:each:s0 vn:8:10000:1000:each:s0 vn:8:10000:1000:each:s2 vn:4:10000:1000:each:s1 vn:16:10000:1000:each:s2 vn:16:10000:1000:one:s1 vn:16:10000:1000:each:s3 vn:8:10000:1000:each:s3 vn:16:10000:1000:each:s0 vn:16:10000:1000:one:s0 vn:4:10000:1000:each:s3 vn:4:10000:1000:each:s2
+r3 vn:16:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-16-each-T10000-20261104-030835  0 warnings
+r3 vn:8:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-8-each-T10000-20261104-031155  0 warnings
+r3 vn:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-4-each-T10000-20261104-031514  0 warnings
+r3 vn:8:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-8-each-T10000-20261104-031834  1 warnings
+    WARNING: could not decode /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-8-each-T10000-20261104-031834/ot-loop.csv.gz.b64 (truncated serial dump?)
+r3 vn:8:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-8-each-T10000-20261104-032154  0 warnings
+r3 vn:4:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-4-each-T10000-20261104-032515  0 warnings
+r3 vn:16:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-16-each-T10000-20261104-032833  0 warnings
+r3 vn:16:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-16-one-T10000-20261104-033152  0 warnings
+r3 vn:16:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-16-each-T10000-20261104-033511  0 warnings
+r3 vn:8:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-8-each-T10000-20261104-033831  0 warnings
+r3 vn:16:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-16-each-T10000-20261104-034150  0 warnings
+r3 vn:16:10000:1000:one:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-16-one-T10000-20261104-034509  0 warnings
+r3 vn:4:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-4-each-T10000-20261104-034826  0 warnings
+r3 vn:4:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-4-each-T10000-20261104-035145  0 warnings
+--- round 4 order: vn:8:10000:1000:each:s0 vn:16:10000:1000:one:s0 vn:16:10000:1000:one:s1 vn:4:10000:1000:each:s1 vn:16:10000:1000:each:s1 vn:8:10000:1000:each:s2 vn:4:10000:1000:each:s3 vn:16:10000:1000:each:s2 vn:8:10000:1000:each:s1 vn:16:10000:1000:each:s3 vn:16:10000:1000:each:s0 vn:8:10000:1000:each:s3 vn:4:10000:1000:each:s2 vn:4:10000:1000:each:s0
+r4 vn:8:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-8-each-T10000-20261104-035505  1 warnings
+    WARNING: could not decode /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-8-each-T10000-20261104-035505/ot-loop.csv.gz.b64 (truncated serial dump?)
+r4 vn:16:10000:1000:one:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-16-one-T10000-20261104-035826  0 warnings
+r4 vn:16:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-16-one-T10000-20261104-040143  0 warnings
+r4 vn:4:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-4-each-T10000-20261104-040502  0 warnings
+r4 vn:16:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-16-each-T10000-20261104-040821  1 warnings
+    WARNING: could not decode /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-16-each-T10000-20261104-040821/ot-loop.csv.gz.b64 (truncated serial dump?)
+r4 vn:8:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-8-each-T10000-20261104-041141  0 warnings
+r4 vn:4:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-4-each-T10000-20261104-041502  0 warnings
+r4 vn:16:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-16-each-T10000-20261104-041821  0 warnings
+r4 vn:8:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-8-each-T10000-20261104-042140  0 warnings
+r4 vn:16:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-16-each-T10000-20261104-042459  0 warnings
+r4 vn:16:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-16-each-T10000-20261104-042818  0 warnings
+r4 vn:8:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-8-each-T10000-20261104-043137  0 warnings
+r4 vn:4:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-4-each-T10000-20261104-043455  1 warnings
+    WARNING: could not decode /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-4-each-T10000-20261104-043455/ot-loop.csv.gz.b64 (truncated serial dump?)
+r4 vn:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-4-each-T10000-20261104-043816  1 warnings
+    WARNING: could not decode /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-4-each-T10000-20261104-043816/ot-loop.csv.gz.b64 (truncated serial dump?)
+--- round 5 order: vn:16:10000:1000:each:s1 vn:8:10000:1000:each:s2 vn:16:10000:1000:each:s0 vn:4:10000:1000:each:s0 vn:4:10000:1000:each:s2 vn:16:10000:1000:one:s1 vn:4:10000:1000:each:s3 vn:4:10000:1000:each:s1 vn:16:10000:1000:each:s3 vn:8:10000:1000:each:s1 vn:8:10000:1000:each:s3 vn:16:10000:1000:one:s0 vn:16:10000:1000:each:s2 vn:8:10000:1000:each:s0
+r5 vn:16:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-16-each-T10000-20261104-044135  0 warnings
+r5 vn:8:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-8-each-T10000-20261104-044455  0 warnings
+r5 vn:16:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-16-each-T10000-20261104-044815  0 warnings
+r5 vn:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-4-each-T10000-20261104-045134  1 warnings
+    WARNING: could not decode /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-4-each-T10000-20261104-045134/ot-loop.csv.gz.b64 (truncated serial dump?)
+r5 vn:4:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-4-each-T10000-20261104-045453  0 warnings
+r5 vn:16:10000:1000:one:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-16-one-T10000-20261104-045813  0 warnings
+r5 vn:4:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-4-each-T10000-20261104-050132  0 warnings
+r5 vn:4:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-4-each-T10000-20261104-050451  0 warnings
+r5 vn:16:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-16-each-T10000-20261104-050811  0 warnings
+r5 vn:8:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s1-vn-8-each-T10000-20261104-051130  0 warnings
+r5 vn:8:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-8-each-T10000-20261104-051449  0 warnings
+r5 vn:16:10000:1000:one:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-16-one-T10000-20261104-051809  0 warnings
+r5 vn:16:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-16-each-T10000-20261104-052126  0 warnings
+r5 vn:8:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-8-each-T10000-20261104-052445  1 warnings
+    WARNING: could not decode /home/user/csl_workshop/results/exp1/vn/vanilla-s0-vn-8-each-T10000-20261104-052445/ot-loop.csv.gz.b64 (truncated serial dump?)
+done Wed Nov  4 05:28:03 AM UTC 2026

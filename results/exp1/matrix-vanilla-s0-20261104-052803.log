@@ -1,0 +1,80 @@
+matrix: kernel=vanilla profile=s0 boots=5 cells=14 seconds_run=180 gap=5 seed=745661379 dry_run=0
+estimated time: 230 min   (Wed Nov  4 05:28:03 AM UTC 2026)
+cells: vr:4:10000:1000:each:s0 vr:8:10000:1000:each:s0 vr:16:10000:1000:each:s0 vr:4:10000:1000:each:s1 vr:8:10000:1000:each:s1 vr:16:10000:1000:each:s1 vr:4:10000:1000:each:s2 vr:8:10000:1000:each:s2 vr:16:10000:1000:each:s2 vr:4:10000:1000:each:s3 vr:8:10000:1000:each:s3 vr:16:10000:1000:each:s3 vn:16:10000:1000:one:s2 vn:16:10000:1000:one:s3
+warmup   vr:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-4-each-T10000-20261104-052806  0 warnings
+--- round 1 order: vr:16:10000:1000:each:s0 vr:16:10000:1000:each:s2 vr:8:10000:1000:each:s1 vr:4:10000:1000:each:s2 vr:16:10000:1000:each:s3 vr:4:10000:1000:each:s3 vr:8:10000:1000:each:s2 vr:4:10000:1000:each:s1 vr:4:10000:1000:each:s0 vr:8:10000:1000:each:s0 vn:16:10000:1000:one:s2 vn:16:10000:1000:one:s3 vr:8:10000:1000:each:s3 vr:16:10000:1000:each:s1
+r1 vr:16:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-16-each-T10000-20261104-053123  0 warnings
+r1 vr:16:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-16-each-T10000-20261104-053441  0 warnings
+r1 vr:8:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-8-each-T10000-20261104-053800  0 warnings
+r1 vr:4:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-4-each-T10000-20261104-054118  0 warnings
+r1 vr:16:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-16-each-T10000-20261104-054436  0 warnings
+r1 vr:4:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-4-each-T10000-20261104-054754  0 warnings
+r1 vr:8:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-8-each-T10000-20261104-055113  0 warnings
+r1 vr:4:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-4-each-T10000-20261104-055430  0 warnings
+r1 vr:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-4-each-T10000-20261104-055748  0 warnings
+r1 vr:8:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-8-each-T10000-20261104-060106  0 warnings
+r1 vn:16:10000:1000:one:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-16-one-T10000-20261104-060423  0 warnings
+r1 vn:16:10000:1000:one:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-16-one-T10000-20261104-060742  0 warnings
+r1 vr:8:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-8-each-T10000-20261104-061101  0 warnings
+r1 vr:16:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-16-each-T10000-20261104-061419  0 warnings
+--- round 2 order: vr:16:10000:1000:each:s1 vr:4:10000:1000:each:s1 vr:16:10000:1000:each:s0 vr:8:10000:1000:each:s3 vr:8:10000:1000:each:s2 vr:16:10000:1000:each:s2 vn:16:10000:1000:one:s2 vr:4:10000:1000:each:s3 vn:16:10000:1000:one:s3 vr:4:10000:1000:each:s2 vr:8:10000:1000:each:s1 vr:16:10000:1000:each:s3 vr:8:10000:1000:each:s0 vr:4:10000:1000:each:s0
+r2 vr:16:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-16-each-T10000-20261104-061737  0 warnings
+r2 vr:4:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-4-each-T10000-20261104-062056  0 warnings
+r2 vr:16:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-16-each-T10000-20261104-062414  0 warnings
+r2 vr:8:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-8-each-T10000-20261104-062732  0 warnings
+r2 vr:8:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-8-each-T10000-20261104-063050  0 warnings
+r2 vr:16:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-16-each-T10000-20261104-063408  0 warnings
+r2 vn:16:10000:1000:one:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-16-one-T10000-20261104-063727  0 warnings
+r2 vr:4:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-4-each-T10000-20261104-064046  0 warnings
+r2 vn:16:10000:1000:one:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-16-one-T10000-20261104-064404  0 warnings
+r2 vr:4:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-4-each-T10000-20261104-064723  0 warnings
+r2 vr:8:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-8-each-T10000-20261104-065042  0 warnings
+r2 vr:16:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-16-each-T10000-20261104-065359  0 warnings
+r2 vr:8:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-8-each-T10000-20261104-065718  0 warnings
+r2 vr:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-4-each-T10000-20261104-070035  0 warnings
+--- round 3 order: vr:4:10000:1000:each:s2 vr:8:10000:1000:each:s3 vr:16:10000:1000:each:s1 vn:16:10000:1000:one:s2 vr:16:10000:1000:each:s3 vr:16:10000:1000:each:s0 vr:8:10000:1000:each:s2 vr:8:10000:1000:each:s1 vr:4:10000:1000:each:s0 vr:4:10000:1000:each:s3 vr:4:10000:1000:each:s1 vr:16:10000:1000:each:s2 vr:8:10000:1000:each:s0 vn:16:10000:1000:one:s3
+r3 vr:4:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-4-each-T10000-20261104-070352  0 warnings
+r3 vr:8:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-8-each-T10000-20261104-070711  0 warnings
+r3 vr:16:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-16-each-T10000-20261104-071028  0 warnings
+r3 vn:16:10000:1000:one:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-16-one-T10000-20261104-071347  0 warnings
+r3 vr:16:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-16-each-T10000-20261104-071706  0 warnings
+r3 vr:16:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-16-each-T10000-20261104-072025  0 warnings
+r3 vr:8:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-8-each-T10000-20261104-072343  0 warnings
+r3 vr:8:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-8-each-T10000-20261104-072702  0 warnings
+r3 vr:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-4-each-T10000-20261104-073019  0 warnings
+r3 vr:4:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-4-each-T10000-20261104-073337  0 warnings
+r3 vr:4:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-4-each-T10000-20261104-073655  0 warnings
+r3 vr:16:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-16-each-T10000-20261104-074013  0 warnings
+r3 vr:8:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-8-each-T10000-20261104-074332  0 warnings
+r3 vn:16:10000:1000:one:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-16-one-T10000-20261104-074649  0 warnings
+--- round 4 order: vr:4:10000:1000:each:s0 vr:4:10000:1000:each:s2 vn:16:10000:1000:one:s2 vr:8:10000:1000:each:s2 vr:16:10000:1000:each:s0 vr:4:10000:1000:each:s3 vr:16:10000:1000:each:s3 vr:4:10000:1000:each:s1 vr:8:10000:1000:each:s3 vr:16:10000:1000:each:s2 vr:8:10000:1000:each:s1 vr:16:10000:1000:each:s1 vn:16:10000:1000:one:s3 vr:8:10000:1000:each:s0
+r4 vr:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-4-each-T10000-20261104-075008  0 warnings
+r4 vr:4:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-4-each-T10000-20261104-075326  0 warnings
+r4 vn:16:10000:1000:one:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-16-one-T10000-20261104-075644  0 warnings
+r4 vr:8:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-8-each-T10000-20261104-080003  0 warnings
+r4 vr:16:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-16-each-T10000-20261104-080322  0 warnings
+r4 vr:4:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-4-each-T10000-20261104-080640  0 warnings
+r4 vr:16:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-16-each-T10000-20261104-080958  0 warnings
+r4 vr:4:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-4-each-T10000-20261104-081317  0 warnings
+r4 vr:8:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-8-each-T10000-20261104-081635  0 warnings
+r4 vr:16:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-16-each-T10000-20261104-081952  0 warnings
+r4 vr:8:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-8-each-T10000-20261104-082311  0 warnings
+r4 vr:16:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-16-each-T10000-20261104-082629  0 warnings
+r4 vn:16:10000:1000:one:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-16-one-T10000-20261104-082947  0 warnings
+r4 vr:8:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-8-each-T10000-20261104-083306  0 warnings
+--- round 5 order: vr:8:10000:1000:each:s3 vr:8:10000:1000:each:s2 vr:16:10000:1000:each:s3 vr:4:10000:1000:each:s2 vr:4:10000:1000:each:s0 vr:16:10000:1000:each:s1 vr:8:10000:1000:each:s1 vr:8:10000:1000:each:s0 vr:16:10000:1000:each:s2 vr:16:10000:1000:each:s0 vn:16:10000:1000:one:s3 vr:4:10000:1000:each:s1 vr:4:10000:1000:each:s3 vn:16:10000:1000:one:s2
+r5 vr:8:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-8-each-T10000-20261104-083623  0 warnings
+r5 vr:8:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-8-each-T10000-20261104-083941  0 warnings
+r5 vr:16:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-16-each-T10000-20261104-084259  0 warnings
+r5 vr:4:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-4-each-T10000-20261104-084618  0 warnings
+r5 vr:4:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-4-each-T10000-20261104-084936  0 warnings
+r5 vr:16:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-16-each-T10000-20261104-085254  0 warnings
+r5 vr:8:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-8-each-T10000-20261104-085612  0 warnings
+r5 vr:8:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-8-each-T10000-20261104-085930  0 warnings
+r5 vr:16:10000:1000:each:s2  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s2-vr-16-each-T10000-20261104-090247  0 warnings
+r5 vr:16:10000:1000:each:s0  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s0-vr-16-each-T10000-20261104-090605  0 warnings
+r5 vn:16:10000:1000:one:s3  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s3-vn-16-one-T10000-20261104-090923  0 warnings
+r5 vr:4:10000:1000:each:s1  rc=0  /home/user/csl_workshop/results/exp1/vr/vanilla-s1-vr-4-each-T10000-20261104-091242  0 warnings
+r5 vr:4:10000:1000:each:s3  rc=0  /home/user/csl_workshop/results/exp1/vr/hcbs-s3-vr-4-each-T10000-20261104-091600  0 warnings
+r5 vn:16:10000:1000:one:s2  rc=0  /home/user/csl_workshop/results/exp1/vn/hcbs-s2-vn-16-one-T10000-20261104-091919  0 warnings
+done Wed Nov  4 09:22:36 AM UTC 2026

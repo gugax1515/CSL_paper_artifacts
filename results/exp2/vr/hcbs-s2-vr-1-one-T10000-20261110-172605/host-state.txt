@@ -1,0 +1,30 @@
+== 2026-11-10T17:26:05+00:00 dell-1
+kernel:  7.0.0-42-generic
+cpu:     Intel(R) Xeon(R) CPU           X3440  @ 2.53GHz   (4 CPUs)
+cmdline: BOOT_IMAGE=/vmlinuz-7.0.0-42-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M
+== TSC (CPU flags; nonstop_tsc is a flag, not a boot parameter)
+  constant_tsc: yes
+  nonstop_tsc: yes
+  tsc_reliable: no
+  clocksource: tsc (available: tsc hpet acpi_pm )
+== frequency
+  governors: 
+== idle states of cpu0 (disable=1 means off)
+  state0 POLL disable=0
+  state1 C1 disable=0
+  state2 C1E disable=0
+  state3 C3 disable=1
+  state4 C6 disable=1
+== memory
+  THP: always [madvise] never
+  HugePages_Total:       0
+  Hugepagesize:       2048 kB
+  KSM run: 2 (0 off, 1 on, 2 off and unmerged)
+== BIOS-controlled settings (read-only; they cannot be set from here, a power cut may reset them)
+  smt: control=notsupported active=0 threads_per_core=1 online=0-3
+  bios: 1.6.4 03/02/2011  microcode:  0xa
+  msr 0x1a0: not read (needs root, msr-tools and the msr module); turbo state unknown
+  cpu MHz now (min/max over CPUs): 2526.970 2527.010 
+  thermal throttle counts (distinct values): 0 
+== SMI
+  turbostat found: run 'sudo turbostat --quiet --show SMI --interval 5 sleep 5' and record the SMI column

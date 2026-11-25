@@ -1,0 +1,15 @@
+matrix: kernel=hcbs profile=s2 boots=5 cells=1 seconds_run=180 gap=5 seed=447944011 dry_run=0
+estimated time: 19 min   (Sat Nov 14 06:42:46 PM UTC 2026)
+cells: vr:1:10000:1000:one:s2
+warmup   vr:1:10000:1000:one:s2  rc=0  /home/user/csl_workshop/results/exp3/vr/hcbs-s2-vr-1-one-T10000-20261114-184249  0 warnings
+--- round 1 order: vr:1:10000:1000:one:s2
+r1 vr:1:10000:1000:one:s2  rc=0  /home/user/csl_workshop/results/exp3/vr/hcbs-s2-vr-1-one-T10000-20261114-184607  0 warnings
+--- round 2 order: vr:1:10000:1000:one:s2
+r2 vr:1:10000:1000:one:s2  rc=0  /home/user/csl_workshop/results/exp3/vr/hcbs-s2-vr-1-one-T10000-20261114-184925  0 warnings
+--- round 3 order: vr:1:10000:1000:one:s2
+r3 vr:1:10000:1000:one:s2  rc=0  /home/user/csl_workshop/results/exp3/vr/hcbs-s2-vr-1-one-T10000-20261114-185244  0 warnings
+--- round 4 order: vr:1:10000:1000:one:s2
+r4 vr:1:10000:1000:one:s2  rc=0  /home/user/csl_workshop/results/exp3/vr/hcbs-s2-vr-1-one-T10000-20261114-185602  0 warnings
+--- round 5 order: vr:1:10000:1000:one:s2
+r5 vr:1:10000:1000:one:s2  rc=0  /home/user/csl_workshop/results/exp3/vr/hcbs-s2-vr-1-one-T10000-20261114-185921  0 warnings
+done Sat Nov 14 07:02:37 PM UTC 2026

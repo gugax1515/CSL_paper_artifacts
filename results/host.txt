@@ -1,0 +1,122 @@
+##### host_state
+== 2026-10-25T22:01:28+00:00 dell-1
+kernel:  7.0.0-38-generic
+cpu:     Intel(R) Xeon(R) CPU           X3440  @ 2.53GHz   (4 CPUs)
+cmdline: BOOT_IMAGE=/vmlinuz-7.0.0-38-generic root=/dev/mapper/ubuntu--vg-ubuntu--lv ro crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M
+== TSC (CPU flags; nonstop_tsc is a flag, not a boot parameter)
+  constant_tsc: yes
+  nonstop_tsc: yes
+  tsc_reliable: no
+  clocksource: tsc (available: tsc hpet acpi_pm )
+== frequency
+  governors: 
+== idle states of cpu0 (disable=1 means off)
+  state0 POLL disable=0
+  state1 C1 disable=0
+  state2 C1E disable=0
+  state3 C3 disable=0
+  state4 C6 disable=0
+== memory
+  THP: always [madvise] never
+  HugePages_Total:       0
+  Hugepagesize:       2048 kB
+== SMI
+  turbostat found: run 'sudo turbostat --quiet --show SMI --interval 5 sleep 5' and record the SMI column
+##### lscpu
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           36 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               GenuineIntel
+Model name:                              Intel(R) Xeon(R) CPU           X3440  @ 2.53GHz
+CPU family:                              6
+Model:                                   30
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                5
+BogoMIPS:                                5053.78
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni dtes64 monitor ds_cpl vmx smx est tm2 ssse3 cx16 xtpr pdcm sse4_1 sse4_2 popcnt lahf_lm pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid dtherm vnmi flush_l1d
+Virtualization:                          VT-x
+L1d cache:                               128 KiB (4 instances)
+L1i cache:                               128 KiB (4 instances)
+L2 cache:                                1 MiB (4 instances)
+L3 cache:                                8 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             KVM: Mitigation: Split huge pages
+Vulnerability L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT disabled
+Vulnerability Mds:                       Vulnerable: Clear CPU buffers attempted, no microcode; SMT disabled
+Vulnerability Meltdown:                  Mitigation; PTI
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+##### SMT / online
+0
+notsupported
+0-3
+##### cpufreq driver
+ls: cannot access '/sys/devices/system/cpu/cpu0/cpufreq': No such file or directory
+intel_idle
+##### memory
+               total        used        free      shared  buff/cache   available
+Mem:           15466         875        1068         105       13964       14590
+Swap:           4095           0        4095
+MemTotal:       15837904 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+FileHugePages:   1771520 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+##### virtualization
+vmx
+crw-rw----+ 1 root kvm 10, 232 Oct 24 06:58 /dev/kvm
+Y
+Y
+##### qemu
+QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.2)
+##### toolchain
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+GNU ld (GNU Binutils for Ubuntu) 2.46
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+##### kernel (host)
+Linux dell-1 7.0.0-38-generic #38-Ubuntu SMP PREEMPT_DYNAMIC Fri Sep  4 09:10:14 UTC 2026 x86_64 GNU/Linux
+##### BIOS / board
+	Vendor: Dell Inc.
+	Version: 1.6.4
+	Release Date: 03/02/2011
+	Manufacturer: Dell Inc.
+	Product Name: PowerEdge R210
+	Version: Not Specified
+##### SMI count
+0
+0
+0
+##### irqbalance
+inactive
+##### load
+ 22:01:35 up 9 days,  5:51,  1 user,  load average: 0.00, 0.00, 0.11
+    PID %CPU COMMAND
+ 222392  0.0 kworker/u16:1-events_power_efficient
+ 165283  0.0 sshd-session
+     52  0.0 ksmd
+ 227946  0.0 kworker/3:0-mm_percpu_wq
+ 278599  0.0 kworker/2:0-events     

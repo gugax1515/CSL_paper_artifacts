@@ -1,0 +1,10 @@
+Fri Nov 13 19:04:30 UTC 2026
+Linux (none) 7.3.0-rc2-vanilla #1 SMP PREEMPT_RT Sun Oct 25 20:04:56 UTC 2026 x86_64 GNU/Linux
+console=ttyS0 panic=-1 rdinit=/init tsc=reliable hugepages=64 isolcpus=1,2 nohz_full=1,2 rcu_nocbs=1,2
+profile=s1 victim=vn policy=other prio=0 hogs=1 cpu=2 hog_cgroups=one hog_prio=99
+victim_place=root att_rt=30000/100000
+s2_hog_rt=att-30000/100000 hog_cpu=2 ctl_cpu=0
+period_us=10000 work_us=1000 seconds=180 grace=10 disturbance_s=3
+s1_victim_weight=1000 s1_hog_weight=10 s1_hog_cpu_max=30000/100000
+clocksource=kvm-clock
+hogs_alive=1/1

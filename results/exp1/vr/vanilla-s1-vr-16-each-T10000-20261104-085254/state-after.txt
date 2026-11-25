@@ -1,0 +1,286 @@
+== uptime 183.10
+== /proc/sys/kernel/sched_*
+/proc/sys/kernel/sched_autogroup_enabled 1
+/proc/sys/kernel/sched_cfs_bandwidth_slice_us 5000
+/proc/sys/kernel/sched_deadline_period_max_us 4194304
+/proc/sys/kernel/sched_deadline_period_min_us 100
+/proc/sys/kernel/sched_energy_aware 
+/proc/sys/kernel/sched_rr_timeslice_ms 100
+/proc/sys/kernel/sched_rt_period_us 1000000
+/proc/sys/kernel/sched_rt_runtime_us 1000000
+/proc/sys/kernel/sched_schedstats 0
+/proc/sys/kernel/sched_util_clamp_max 1024
+/proc/sys/kernel/sched_util_clamp_min 1024
+/proc/sys/kernel/sched_util_clamp_min_rt_default 1024
+== debugfs sched: runtime, period and base_slice_ns files (fair server and others)
+/sys/kernel/debug/sched/base_slice_ns 1400000
+/sys/kernel/debug/sched/fair_server/cpu0/period 1000000000
+/sys/kernel/debug/sched/fair_server/cpu0/runtime 50000000
+/sys/kernel/debug/sched/fair_server/cpu1/period 1000000000
+/sys/kernel/debug/sched/fair_server/cpu1/runtime 50000000
+/sys/kernel/debug/sched/fair_server/cpu2/period 1000000000
+/sys/kernel/debug/sched/fair_server/cpu2/runtime 50000000
+== PSI cpu
+some avg10=98.07 avg60=93.24 avg300=45.38 total=180424036
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+== /proc/stat cpu lines (jiffies: user nice system idle iowait irq softirq steal)
+cpu  16967 0 1496 36414 3 0 0 6 0 0
+cpu0 34 0 250 18013 3 0 0 1 0 0
+cpu1 0 0 0 18292 0 0 0 1 0 0
+cpu2 16932 0 1245 108 0 0 0 3 0 0
+== root cgroup
+== settings victim
+cpuset.cpus: 2 
+cpu.weight: 1000 
+cpu.max: max 100000 
+== cpu.stat victim
+usage_usec 18339858
+user_usec 8850129
+system_usec 9489729
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker1
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker1
+usage_usec 10207679
+user_usec 10042110
+system_usec 165569
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1820
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker2
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker2
+usage_usec 10205042
+user_usec 10040372
+system_usec 164669
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1820
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker3
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker3
+usage_usec 10207511
+user_usec 10042889
+system_usec 164621
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1820
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker4
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker4
+usage_usec 10203989
+user_usec 10038470
+system_usec 165519
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1821
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker5
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker5
+usage_usec 10204860
+user_usec 10039289
+system_usec 165570
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1821
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker6
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker6
+usage_usec 10204087
+user_usec 10038512
+system_usec 165574
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1821
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker7
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker7
+usage_usec 10203707
+user_usec 10038168
+system_usec 165538
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1820
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker8
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker8
+usage_usec 10205429
+user_usec 10039866
+system_usec 165563
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1821
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker9
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker9
+usage_usec 10204487
+user_usec 10040922
+system_usec 163565
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1821
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker10
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker10
+usage_usec 10204910
+user_usec 10040354
+system_usec 164556
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1821
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker11
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker11
+usage_usec 10205153
+user_usec 10041596
+system_usec 163557
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1821
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker12
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker12
+usage_usec 10204455
+user_usec 10038934
+system_usec 165520
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1821
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker13
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker13
+usage_usec 10206390
+user_usec 10042864
+system_usec 163525
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1822
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker14
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker14
+usage_usec 10206453
+user_usec 10041896
+system_usec 164557
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1821
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker15
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker15
+usage_usec 10206205
+user_usec 10041604
+system_usec 164601
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1821
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+== settings attacker16
+cpuset.cpus: 2 
+cpu.weight: 10 
+cpu.max: 50000 100000 
+== cpu.stat attacker16
+usage_usec 10206580
+user_usec 10042006
+system_usec 164573
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 1821
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0

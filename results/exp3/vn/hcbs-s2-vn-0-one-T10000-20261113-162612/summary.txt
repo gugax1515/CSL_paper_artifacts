@@ -1,0 +1,1 @@
+E3-vn-0: n=17999 skipped=0 misses(resp>T)=0 watchdog_trips=0 wake_us min=76 p50=130 p99=155 max=288 | resp_us min=1080 p50=1136 p99=1160 max=1292 | iae=0.0700 iae_after_step=0.0150 maxdev_after_step=0.0873 final_err=0.0000

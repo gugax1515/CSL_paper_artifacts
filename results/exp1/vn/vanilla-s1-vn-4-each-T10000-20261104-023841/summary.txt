@@ -1,0 +1,2 @@
+E1-vn-4: n=17999 skipped=0 misses(resp>T)=0 watchdog_trips=0 wake_us min=77 p50=597 p99=1425 max=1602 | resp_us min=1081 p50=1601 p99=2429 max=2607 | iae=0.0705 iae_after_step=0.0150 maxdev_after_step=0.0876 final_err=0.0000
+[  187.426296] Disabling IRQ #4

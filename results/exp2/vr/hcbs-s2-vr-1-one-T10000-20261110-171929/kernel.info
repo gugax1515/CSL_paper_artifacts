@@ -1,0 +1,22 @@
+name=hcbs
+commit=b68e26104c53c80c3b1ee27ed1d5b6827e819f10
+ref=b68e26104
+patch=/home/user/csl_workshop/tools/kernel/0002-sched-rt-boosted-task-uses-nearest-ancestor-runtime.patch ed3ad3980e28ed48f0b06ee8b0f8e128952ccb7a146a75eb4acdbf98437e7f2f
+base_config=/home/user/csl_workshop/tools/kernel/config-base c0671f026756b1cef285cc65e8ab4d8ed22ac86636354d352eb4be6b6376d686
+final_config_sha256=c0671f026756b1cef285cc65e8ab4d8ed22ac86636354d352eb4be6b6376d686
+bzImage_sha256=8d63082ca00ce7c6449776336d271d066d361dee7552b69cde21a3a7350f9353
+gcc=gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+built=2026-10-25T21:12:20Z on dell-1
+CONFIG_NO_HZ_FULL=y
+CONFIG_PREEMPT_RT=y
+CONFIG_PREEMPT_DYNAMIC=y
+CONFIG_PSI=y
+CONFIG_RCU_BOOST=y
+CONFIG_CGROUP_SCHED=y
+CONFIG_RT_GROUP_SCHED=y
+# CONFIG_RT_GROUP_SCHED_DEFAULT_DISABLED is not set
+CONFIG_CPUSETS=y
+# CONFIG_HZ_100 is not set
+# CONFIG_HZ_250 is not set
+# CONFIG_HZ_300 is not set
+CONFIG_HZ_1000=y

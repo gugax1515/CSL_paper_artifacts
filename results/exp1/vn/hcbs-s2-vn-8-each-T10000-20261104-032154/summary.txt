@@ -1,0 +1,1 @@
+E1-vn-8: n=17614 skipped=385 misses(resp>T)=9354 watchdog_trips=0 wake_us min=17 p50=5128 p99=10061 max=10160 | resp_us min=2012 p50=10275 p99=15502 max=15588 | iae=0.0753 iae_after_step=0.0148 maxdev_after_step=0.0855 final_err=0.0000
