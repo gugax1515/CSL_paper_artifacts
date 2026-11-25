@@ -1,49 +1,35 @@
 #!/bin/bash
-# run_vm_v3.sh - boot one kernel in QEMU, run an experiment in it and collect the result files on the host.
+# run_vm_v3.sh: boot one kernel in QEMU, run one experiment in the guest and collect the result files on the host.
 #
-# VERSION 3 of run_vm_v2.sh (kept unchanged). ADDED: profile s3 (S2 and S1 together, see scenarios/exp1/e1_v3.sh), which runs on
-# the hcbs kernel with the same boot command line as s2 (kcmd s2; lib/boot.sh is not changed), and the default RUNNER is e1_v3.sh.
-# The rest is run_vm_v2.sh, quoted below.
+# usage: ./run_vm_v3.sh <vanilla|hcbs> <s0|s1|s2|s3> <victim vr|vn> <hogs> [timeout_s]
+#   e.g. ./run_vm_v3.sh vanilla s0 vn 8
+#        HOG_CGROUPS=each ./run_vm_v3.sh vanilla s0 vn 8        each hog in its own cgroup
+#        ./run_vm_v3.sh hcbs s2 vn 8                            profile S2 on the HCBS kernel
+#        EXP=exp2 RUNNER=e2.sh ./run_vm_v3.sh hcbs s2 vr 1      another experiment: scenarios/exp2/e2.sh
 #
-# run_vm_v2.sh - boot one kernel in QEMU, run an experiment in it and collect the result files on the host.
+# Profiles s0 and s1 need the vanilla kernel, s2 and s3 the HCBS kernel (ALLOW_KERNEL_MISMATCH=1 overrides). s3 is s2 plus
+# the s1 cgroup settings and boots with the same command line as s2 (lib/boot.sh).
 #
-# VERSION 2 of run_vm.sh, built on top of it. run_vm.sh is kept unchanged (its copy on the Dell produced the S0 matrices
-# of 25-26 Oct 2026).
-#
-# ADDED compared to run_vm.sh:
-#   1. EXP and RUNNER (defaults exp1 and e1_v2.sh): it runs scenarios/<EXP>/<RUNNER>, copied into the guest as /e1.sh, so
-#      the same launcher runs any experiment script (run_vm.sh always runs e1.sh). The results go to results/<EXP>/.
-#   2. Profiles s1 and s2 are accepted (run_vm.sh refuses everything but s0). It refuses RUNNER=e1.sh with a profile other
-#      than s0, and a profile on the wrong kernel (s2 needs hcbs; s0 and s1 need vanilla; ALLOW_KERNEL_MISMATCH=1 overrides).
-#   3. job.env forwards the profile settings into the guest: GRACE, S1_VICTIM_WEIGHT, S1_HOG_WEIGHT, S1_HOG_CPU_MAX,
-#      S2_ROOT_RT, S2_VICTIM_RT (only the ones that are set).
-#   4. host-run.txt also records the runner and the launcher, and scripts.sha256 lists the runner and the launcher that
-#      were actually used (not always e1.sh and run_vm.sh).
-# UNCHANGED: the initramfs, the QEMU command line, the vCPU pinning, the host checks, the serial dump and its decoding, the
-# files and names of a run folder, the arguments (kernel profile victim hogs [timeout]).
-#
-# usage: ./run_vm.sh <vanilla|hcbs> <s0|s1|s2|s3> <victim vr|vn> <hogs> [timeout_s]
-#   e.g. ./run_vm.sh vanilla s0 vr 8
-#        PERIOD_US=2000 WORK_US=200 SECONDS_RUN=60 ./run_vm.sh vanilla s0 vn 8
-#        HOG_CGROUPS=each ./run_vm.sh vanilla s0 vn 8       (each hog in its own cgroup)
-#        ./run_vm_v2.sh vanilla s1 vn 8                     (profile S1: weights and limits on the vanilla kernel)
-#        ./run_vm_v2.sh hcbs s2 vn 8                        (profile S2: the HCBS kernel, cgroups at the default max)
-#        RUNNER=e1.sh ./run_vm_v2.sh vanilla s0 vn 8        (the original runner; it only knows s0)
-#        EXP=exp2 RUNNER=e2.sh ./run_vm_v2.sh ...           (another experiment: scenarios/exp2/e2.sh, results/exp2/)
-#
-# Builds an initramfs with: busybox (static), spin and ot-loop (compiled static here, since the guest has no gcc),
-# e1.sh, and the job file. The guest prints the result files on the serial console; this script cuts them into
-#   <csl-workshop>/results/<EXP>/<victim>/<kernel>-<profile>-<victim>-<hogs>-<layout>-T<period_us>-<timestamp>/
-# together with the full serial log (serial.log), the QEMU command line, the host state of that moment, the
-# kernel .info (commit, config and image hashes) and the hashes of the scripts used (scripts.sha256).
+# What it does:
+#   1. Builds an initramfs with a static busybox, spin and ot-loop (compiled static here, the guest has no gcc), the
+#      runner scenarios/<EXP>/<RUNNER> (copied in as /e1.sh), scenarios/exp1/init.sh (as /init) and the job files.
+#   2. Creates the run folder and writes host-run.txt, host-state.txt, kernel.info and scripts.sha256 (the hashes of the
+#      scripts used) into it.
+#   3. Boots the guest with QEMU on host CPU 0 and pins vCPU i to host CPU i+1.
+#   4. Cuts the result files out of the serial log (serial.log) and decodes the compressed ones.
+# The run folder is results/<EXP>/<victim>/<kernel>-<profile>-<victim>-<hogs>-<layout>-T<period_us>-<timestamp>/.
 #
 # Environment (defaults in brackets):
-#   KBUILDS   folder with <name>/bzImage     [$HOME/kbuilds]
-#   VCPUS     guest vCPUs                    [3]     vCPU i is pinned to host CPU i+1; host CPU 0 keeps QEMU and the host
-#   MEM       guest memory                   [1G]
-#   PERIOD_US, WORK_US, SECONDS_RUN : victim period, work per cycle and run length  [10000, 1000, 30]
-#   timeout (5th argument)           [SECONDS_RUN + 60]: boot, run, and the slow serial dump of the CSV
-#   ISOL_CPUS, HUGEPAGES, RCU_PRIO, TSC_RELIABLE : see lib/boot.sh
+#   EXP, RUNNER   experiment folder and runner script        [exp1, e1_v3.sh]
+#   KBUILDS       folder with <name>/bzImage                 [$HOME/kbuilds]
+#   VCPUS         guest vCPUs                                [3]
+#   MEM           guest memory                               [1G]
+#   PERIOD_US, WORK_US, SECONDS_RUN   victim period, work per cycle and run length   [10000, 1000, 30]
+#   HOG_CGROUPS   one or each                                [one]
+#   timeout (5th argument)   boot, run and the serial dump of the CSV   [SECONDS_RUN + 60]
+#   GRACE, S1_VICTIM_WEIGHT, S1_HOG_WEIGHT, S1_HOG_CPU_MAX, S2_ROOT_RT, S2_VICTIM_RT   profile settings, forwarded
+#                 to the guest when set
+#   ISOL_CPUS, HUGEPAGES, RCU_PRIO, TSC_RELIABLE   see lib/boot.sh
 # Needs: gcc cpio gzip busybox (static) qemu-system-x86_64 timeout taskset, and /dev/kvm (sudo if it is not writable).
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -54,7 +40,7 @@ kernel=${1:?usage: run_vm.sh <vanilla|hcbs> <s0|s1|s2> <vr|vn> <hogs> [timeout_s
 profile=${2:?profile s0|s1|s2|s3}
 victim=${3:?victim vr|vn}
 hogs=${4:?number of hogs}
-# Which experiment and runner go into the guest: scenarios/<EXP>/<RUNNER>, by default scenarios/exp1/e1_v2.sh.
+# Which experiment and runner go into the guest: scenarios/<EXP>/<RUNNER>, by default scenarios/exp1/e1_v3.sh.
 # RUNNER=e1.sh runs the original runner, which only knows profile s0. Whatever the runner is, it is copied as /e1.sh.
 EXP=${EXP:-exp1}
 RUNNER=${RUNNER:-e1_v3.sh}
@@ -83,23 +69,23 @@ bb=$(command -v busybox)
 ldd "$bb" 2>&1 | grep -q "not a dynamic" || { echo "busybox ($bb) is not static; install a static one (busybox-static)" >&2; exit 1; }
 [ -w /dev/kvm ] || echo "warning: /dev/kvm is not writable by you; QEMU will fail or be very slow (try sudo)" >&2
 
-W=$(mktemp -d) || exit 1
+W=$(mktemp -d) || exit 1 # temporary work folder for the initramfs and QEMU pidfile; it is deleted on exit
 trap 'rm -rf "$W"' EXIT
 mkdir -p "$W/rootfs"/{bin,proc,sys,dev,cg,out}
 for b in spin ot-loop; do
   gcc -O2 -static -o "$W/rootfs/bin/$b" "$ROOT/tools/$b.c" || exit 1
 done
 cp "$bb" "$W/rootfs/bin/busybox"
-cp "$ROOT/scenarios/$EXP/$RUNNER" "$W/rootfs/e1.sh"
-cp "$ROOT/scenarios/exp1/init.sh" "$W/rootfs/init"; chmod +x "$W/rootfs/init"
+cp "$ROOT/scenarios/$EXP/$RUNNER" "$W/rootfs/e1.sh" # RUNNER script copied as /e1.sh in the guest; it runs the job in /job with settings in /job.env
+cp "$ROOT/scenarios/exp1/init.sh" "$W/rootfs/init"; chmod +x "$W/rootfs/init" # init script copied as /init in the guest; it runs /e1.sh and prints the results on the serial console
 echo "$victim $hogs" > "$W/rootfs/job"
 { printf 'export PROFILE=%s PERIOD_US=%s WORK_US=%s SECONDS_RUN=%s HOG_CGROUPS=%s\n' "$profile" "$PERIOD_US" "$WORK_US" "$SECONDS_RUN" "$HOG_CGROUPS"
   for v in GRACE S1_VICTIM_WEIGHT S1_HOG_WEIGHT S1_HOG_CPU_MAX S2_ROOT_RT S2_VICTIM_RT; do
     [ -n "${!v:-}" ] && printf "export %s='%s'\n" "$v" "${!v}"
-  done; } > "$W/rootfs/job.env"
-(cd "$W/rootfs" && find . -print0 | cpio --null -o --format=newc 2>/dev/null | gzip -9 > "$W/initramfs.cpio.gz") || exit 1
+  done; } > "$W/rootfs/job.env" # default and forwarded environment variables for the job in the guest
+(cd "$W/rootfs" && find . -print0 | cpio --null -o --format=newc 2>/dev/null | gzip -9 > "$W/initramfs.cpio.gz") || exit 1 # pack it all
 
-run=$ROOT/results/$EXP/$victim/$kernel-$profile-$victim-$hogs-$HOG_CGROUPS-T$PERIOD_US-$(date +%Y%m%d-%H%M%S)
+run=$ROOT/results/$EXP/$victim/$kernel-$profile-$victim-$hogs-$HOG_CGROUPS-T$PERIOD_US-$(date +%Y%m%d-%H%M%S) # results folder for this run; the guest writes its results into it via the serial console
 mkdir -p "$run"
 cmd=(qemu-system-x86_64 -enable-kvm -cpu host -smp "$VCPUS" -m "$MEM" -nographic -no-reboot -nic none -name vm,debug-threads=on
      -kernel "$bz" -initrd "$W/initramfs.cpio.gz" -append "$append" -pidfile "$W/qemu.pid")
@@ -109,7 +95,7 @@ cmd=(qemu-system-x86_64 -enable-kvm -cpu host -smp "$VCPUS" -m "$MEM" -nographic
   echo "append=$append"; echo "${cmd[*]}"; } > "$run/host-run.txt"
 "$ROOT/tools/host/host_state.sh" > "$run/host-state.txt" 2>&1
 [ -f "$ROOT/kernels/$kernel.info" ] && cp "$ROOT/kernels/$kernel.info" "$run/kernel.info" || echo "warning: $ROOT/kernels/$kernel.info not found" >&2
-( cd "$ROOT" && sha256sum scenarios/$EXP/$RUNNER scenarios/exp1/init.sh tools/qemu/$(basename "$0") lib/boot.sh tools/spin.c tools/ot-loop.c ) > "$run/scripts.sha256"
+( cd "$ROOT" && sha256sum scenarios/$EXP/$RUNNER scenarios/exp1/init.sh tools/qemu/$(basename "$0") lib/boot.sh tools/spin.c tools/ot-loop.c ) > "$run/scripts.sha256" # hashes of the scripts used in this run
 
 echo "booting $kernel/$profile (timeout ${tmo}s), results in $run"
 # QEMU and its helper threads stay on host CPU 0; the vCPU threads are moved to host CPUs 1.. once they exist.

@@ -1,21 +1,20 @@
 #!/bin/bash
-# run_e2_final.sh - the E2 set for the paper: a real-time hog (FIFO 99, no finite budget) on the victim's CPU, profiles S0, S1 and S2.
-# S3 is not run: in the smoke test S2 and S3 gave the same result for vr (0 misses, resp p99 1.043 and 1.047 ms), and S1's cpu.weight
-# and cpu.max only act on ordinary tasks, while the hog is real-time.
+# run_e2_final.sh: the main E2 set: a real-time hog (FIFO 99, no finite budget) on the victim's CPU, profiles S0, S1 and S2.
+# Called by run_e2_v2.sh for parts A to D.
+# S3 is not run: in the smoke test S2 and S3 gave the same result for vr (0 misses, response p99 1.043 and 1.047 ms), and S1's
+# cpu.weight and cpu.max act only on ordinary tasks, while the hog is real-time.
 #
-# NEW file. It only calls scenarios/exp1/run_matrix_v3.sh (unchanged) with EXP=exp2 RUNNER=e2.sh, so the launcher, the host checks and
-# the run folders are the ones of E1; results go to results/exp2/. Cell = victim:hogs:T_us:C_us:layout:profile; the profile picks the
-# kernel (s0 and s1 vanilla, s2 and s3 hcbs).
+# It only calls scenarios/exp1/run_matrix_v3.sh with EXP=exp2 RUNNER=e2.sh. A cell is victim:hogs:T_us:C_us:layout:profile and
+# the profile picks the kernel (s0 and s1 vanilla, s2 and s3 hcbs). Results go to results/exp2/.
 #
-# Parts (each is one matrix call, with its own warm-up boot):
-#   A  vr, 0 and 1 hogs, S0 and S1, 180 s  the victim is expected to be starved (STUCK after 180 s + GRACE 10 s); 0 hogs is the control   ~67 min
-#   B  vr, 0 and 1 hogs, S2, 180 s         the victim has a budget; 0 hogs is the control, to see whether the hog changes anything       ~33 min
-#   C  vn, 0 and 1 hogs, S0 to S2, 180 s   the ordinary victim: what it keeps while an RT hog runs (the limit of the design)            ~100 min
-#   D  vr, 1 hog in the ROOT cgroup, S2, 180 s, 3 boots  control: a 'max' group under the root should behave like the root queue         ~10 min
-#   Every part runs 180 s per boot, like E1 (a STUCK cell costs the same, 180 s + GRACE, before it is recorded)
-#   all = A, B, C, D in order (about 3.5 h)
-# BOOTS [5] applies to A, B and C; D uses 3. DRY_RUN=1 prints the plans, runs nothing.
-# Run  sudo tools/host/host_state.sh --apply  first (and on dell-2 SMT off, turbo off: see docs). The host must be idle.
+# Parts (each is one matrix call with its own warm-up boot, 180 s per boot):
+#   A  vr, 0 and 1 hogs, S0 and S1   the victim is expected to be starved (STUCK after 180 s + GRACE); 0 hogs is the control   ~67 min
+#   B  vr, 0 and 1 hogs, S2          the victim has a budget; 0 hogs is the control                                          ~33 min
+#   C  vn, 0 and 1 hogs, S0 to S2    the ordinary victim: what it keeps while an RT hog runs                                 ~100 min
+#   D  vr, 1 hog in the ROOT cgroup, S2, 3 boots   control: a 'max' group under the root should behave like the root queue
+#      (runner e2_root.sh)                                                                                                    ~10 min
+#   all = A, B, C, D in order (about 3.5 h). BOOTS [5] applies to A, B and C; D uses 3. DRY_RUN=1 prints the plans, runs nothing.
+# Before: sudo tools/host/host_state.sh --apply, and the host idle.
 #
 # usage: ./scenarios/exp2/run_e2_final.sh <A|B|C|D|all>
 #   e.g. DRY_RUN=1 ./scenarios/exp2/run_e2_final.sh all

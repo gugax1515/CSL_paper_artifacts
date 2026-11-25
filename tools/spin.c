@@ -12,9 +12,6 @@
  *   - spin <cpu> N   a greedy or faulty real-time pod that never sleeps (SCHED_FIFO, priority N)
  * Where it runs (which cgroup, with or without a budget) is decided by the script that starts it.
  *
- * Same command line as evidence/gate1/spin.c, which run-gate.sh builds into /bin/spin first; a spin.c next to
- * init.sh is built afterwards under the same name, so this copy is the one the ot-loop guest script uses.
- *
  * usage: spin <cpu> <fifo_prio, 0 = leave as SCHED_OTHER>
  */
 int main(int argc, char **argv)

@@ -1,47 +1,26 @@
 #!/bin/bash
-# run_matrix_v3.sh - run cells several times, in shuffled order, with host checks before every boot.
+# run_matrix_v3.sh: run a list of cells several times, in shuffled order, with host checks before every boot.
+# One boot of one cell is one call of tools/qemu/run_vm_v3.sh.
 #
-# VERSION 3 of run_matrix_v2.sh (kept unchanged). ADDED: it launches run_vm_v3.sh, and profile s3 (S2 and S1 together) maps to the hcbs
-# kernel like s2. Nothing else changes.
-#
-# run_matrix_v2.sh, quoted:
-#
-# VERSION 2 of run_matrix.sh, built on top of it. run_matrix.sh is kept unchanged (it ran the S0 matrices of 25-26 Oct 2026).
-#
-# ADDED compared to run_matrix.sh:
-#   1. The profile can be a field of the cell (the 6th: vn:8:10000:1000:each:s1), and the kernel follows it (s2 = hcbs,
-#      s0 and s1 = vanilla), so one matrix can interleave the profiles (drift then cannot favour one of them).
-#      Without a profile in the cell, the kernel and profile of the command line are used, as before.
-#   2. It launches run_vm_v2.sh, and takes EXP (default exp1) for the result and log folder; RUNNER (read by run_vm_v2.sh)
-#      is passed through, so the same file runs any experiment script.
-#   3. The dry-run line also shows the kernel/profile each cell would run on.
-# UNCHANGED: the cell fields victim:hogs:period_us:work_us[:layout], CELLS_FILE, HOGS_LIST, CGROUPS_LIST, the shuffled
-# rounds and the seed, the warm-up boot, the host checks with retries, the gap between boots and the log format.
-#
-# usage: ./run_matrix_v2.sh <vanilla|hcbs> <s0|s1|s2> <boots> [cell ...]
+# usage: ./run_matrix_v3.sh <vanilla|hcbs> <s0|s1|s2> <boots> [cell ...]
 #   cell = <victim>:<hogs>:<period_us>:<work_us>[:<layout>[:<profile>]]
-#          e.g. vr:8:10000:1000   vn:8:10000:1000:each   vn:8:10000:1000:each:s1   vn:8:10000:1000:each:s2
-#   layout one (all hogs in one cgroup, default) | each (every hog in its own cgroup); profile s0|s1|s2 (default: the one
-#   on the command line; the kernel follows the profile: s2 = hcbs, s0 and s1 = vanilla), so one matrix can interleave profiles.
-#   default cells: victims vr,vn x hogs HOGS_LIST ["0 1 2 4 8"] x configurations (10000:1000 and 2000:200)  = 20 cells
-#   (hogs 0 is the baseline: the same victim alone; the sweep 0,1,2,4,8 shows how the victim reacts to more hogs.
-#    The 1 and 8 cells of the first S0 matrix exist already: HOGS_LIST="0 2 4" runs only the new ones.)
-#   e.g.  ./run_matrix_v2.sh vanilla s0 10
-#         CELLS_FILE=scenarios/exp1/cells-s0-overnight.txt ./run_matrix_v2.sh vanilla s0 10
-#         HOGS_LIST="0 2 4" ./run_matrix_v2.sh vanilla s0 10
-#         ./run_matrix_v2.sh vanilla s0 3 vn:1:10000:1000 vn:8:10000:1000
+#          e.g. vr:8:10000:1000   vn:8:10000:1000:each   vn:8:10000:1000:each:s2
+#   layout   one (all hogs in one cgroup, default) or each (every hog in its own cgroup)
+#   profile  s0|s1|s2|s3, by default the one on the command line. The kernel follows the profile (s2 and s3: hcbs; s0 and s1:
+#            vanilla), so one matrix can interleave profiles and slow drift cannot favor one of them.
+#   The cells come from the command line, or from CELLS_FILE (one per line, # for comments), or else from a default sweep:
+#   victims vr and vn, hogs HOGS_LIST, configurations 10000:1000 and 2000:200, layouts CGROUPS_LIST.
 #
-# Why shuffled rounds: slow drift (heat, background activity) is then spread over all the cells instead of
-# biasing the one that happens to run last. The order, the seed and every run folder are written to
-#   <csl-workshop>/results/<EXP>/matrix-<kernel>-<profile>-<timestamp>.log
-# One warm-up boot (not part of the rounds, logged as such) is run first, because the first boot after a long
-# idle period is a cold one.
+# Rounds: every round runs each cell once, in an order shuffled with SEED (the same seed gives the same order). Slow drift
+# (heat, background activity) is then spread over all the cells. One warm-up boot, not part of the rounds, runs first because
+# the first boot after a long idle period is cold. The order, the seed and every run folder go to
+#   results/<EXP>/matrix-<kernel>-<profile>-<timestamp>.log
 #
-# Checks before every boot (the matrix stops, and logs why, if one fails; FORCE=1 only warns):
-#   no QEMU left from a previous run; host CPUs idle (< 3 % busy over 1 s); idle states deeper than C1E disabled
-#   (host_state.sh --apply sets this, and a reboot of the Dell resets it); KSM not running.
-# Environment: SECONDS_RUN [30], GAP [5, seconds between boots], SEED [random], DRY_RUN=1 (print, run nothing),
-#   FORCE=1, and what run_vm_v2.sh reads (KBUILDS, VCPUS, MEM, ...).
+# Checks before every boot (the matrix stops and logs why if one fails; FORCE=1 only warns): no QEMU left from a previous run;
+# host CPUs idle (under 3 % busy over 1 s); idle states deeper than C1E disabled (host_state.sh --apply sets this, and a
+# reboot resets it); KSM not running.
+# Environment: EXP [exp1] (results/<EXP>/ and scenarios/<EXP>/; RUNNER is passed through), SECONDS_RUN [30], GAP [5, seconds
+# between boots], SEED [random], DRY_RUN=1 (print, run nothing), FORCE=1, and what run_vm_v3.sh reads (KBUILDS, VCPUS, MEM, ...).
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)

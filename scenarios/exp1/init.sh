@@ -1,8 +1,8 @@
 #!/bin/busybox sh
-# /init of the QEMU guest for E1. Runs as PID 1 inside the initramfs built by tools/qemu/run_vm.sh.
-# The job (arguments of e1.sh) is in /job and its settings (PROFILE, PERIOD_US, ...) in /job.env. Results are printed
+# /init of the QEMU guest. Runs as PID 1 inside the initramfs built by tools/qemu/run_vm_v3.sh.
+# The job (arguments of the runner) is in /job and its settings (PROFILE, PERIOD_US, ...) in /job.env. Results are printed
 # on the serial console between @@@FILE markers, because the guest filesystem is gone when it powers off;
-# run_vm.sh cuts them into files on the host. Files over 20 KB are sent gzip+base64 (*.gz.b64) and decoded there.
+# run_vm_v3.sh cuts them into files on the host. Files over 20 KB are sent gzip+base64 (*.gz.b64) and decoded there.
 /bin/busybox --install -s /bin
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys

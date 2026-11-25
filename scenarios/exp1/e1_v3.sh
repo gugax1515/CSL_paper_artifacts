@@ -1,64 +1,36 @@
 #!/bin/sh
-# e1_v3.sh - E1 (ordinary CPU hogs against one victim) under profiles S0, S1, S2 and S3.
+# e1_v3.sh: E1, ordinary CPU hogs against one victim, under profiles S0, S1, S2 and S3.
 #
-# VERSION 3 of e1_v2.sh. e1.sh and e1_v2.sh are kept unchanged (their sha256 is recorded in the run folders they produced).
+# usage (as root): ./e1_v3.sh <vr|vn> <number_of_hogs> [cpu]     the hogs are SCHED_OTHER and share the victim's CPU
+# It runs in the QEMU guest, started by tools/qemu/run_vm_v3.sh, which passes the variables below.
 #
-# ADDED compared to e1_v2.sh:
-#   s3  = S2 and S1 together, on the HCBS kernel: the root cpu.rt.max (S2_ROOT_RT), the real-time victim vr's budget
-#         (S2_VICTIM_RT, as in S2) AND the S1 settings (victim cpu.weight, every attacker group cpu.weight and cpu.max).
-#         Question it answers: does S1's stock tuning protect the ordinary victim on the HCBS kernel too, and does it
-#         leave the real-time victim's guarantee alone? Everything else is e1_v2.sh unchanged.
-#   The s3 values are the S1 and S2 values (same variables, same defaults); they are PROVISIONAL like theirs.
+# What it does: applies the profile to the cgroups, starts the hogs, runs the victim (ot-loop) for SECONDS_RUN seconds and
+# writes the result files (summary.txt, share.csv, ot-loop.csv, meta.txt, state-before.txt, state-after.txt).
+# A control cgroup 'ctl', pinned to CPU 0, holds this script's own shell so the hogs cannot starve it. The run ends as
+# HOGS_FAILED (exit 3, error in hogs.err) if a hog died. A victim that has not finished GRACE seconds after SECONDS_RUN is
+# killed and the run is recorded as STUCK. E2 and E3 have their own scripts (scenarios/exp2 and exp3).
 #
-# What e1_v2.sh said (kept):
-# e1_v2.sh - E1 (ordinary CPU hogs against one victim) under profiles S0, S1 and S2.
+# Victims: vr is a real-time control loop (SCHED_FIFO 10), vn an ordinary periodic task (SCHED_OTHER). One per run.
 #
-# VERSION 2 of e1.sh, built on top of it. e1.sh is kept unchanged because it produced the S0 matrices of 25-26 Oct 2026
-# (its sha256 is recorded in every run folder).
+# Variables (defaults in brackets):
+#   BIN            directory with spin and ot-loop     [bin/ of the repository, built from tools/*.c when missing (needs gcc)]
+#   CG             cgroup v2 mount point               [/sys/fs/cgroup, /cg in the QEMU guest]
+#   OUT            result folder                       [results/e1-<victim>-<n>-<timestamp>]
+#   PROFILE        s0|s1|s2|s3, see below              [s0]
+#   HOG_CGROUPS    one = all hogs in the cgroup 'attacker'; each = hog i in its own cgroup 'attacker<i>'   [one]
+#   PERIOD_US, WORK_US   victim period and CPU work per cycle   [10000, 1000]
+#   SECONDS_RUN    length of the victim run            [30]
+#   GRACE          extra seconds before a victim that does not finish is killed and recorded as STUCK   [10]
+#   DISTURBANCE_S  time of the load step in the plant  [3]
 #
-# ADDED compared to e1.sh:
-#   1. Profiles. e1.sh only runs s0 (it refuses the others). v2 accepts s0, s1, s2:
-#        s1  writes cpu.weight (victim, every attacker group) and cpu.max (every attacker group);
-#        s2  checks that the kernel has cpu.rt.max (the HCBS kernel), writes the root budget first (S2_ROOT_RT, default
-#            "900000 1000000" = 90%, the thesis placeholder) and, only for the real-time victim vr, the victim group's budget
-#            (S2_VICTIM_RT, default auto = 20% of the period: Q = 2*WORK_US, P = PERIOD_US). The hogs and vn stay at 'max'.
-#            S2_ROOT_RT=none S2_VICTIM_RT=none leaves everything at 'max' (the pure control).
-#   2. A control cgroup 'ctl', pinned to CPU 0, that this script's own shell is moved into (removed again at exit), so the
-#      hogs cannot starve the script itself.
-#   3. A check that the hogs started (hogs_alive in meta.txt; the run ends as HOGS_FAILED, exit 3, if one died, and the
-#      error is kept in hogs.err; e1.sh sent it to /dev/null).
-#   4. A watchdog on the victim: GRACE seconds after SECONDS_RUN a victim that has not finished is killed and the run is
-#      recorded as STUCK in summary.txt (e1.sh would wait forever for a starved victim).
-#   5. More in state-before.txt / state-after.txt: the cgroup settings of every group (cpuset.cpus, cpu.weight, cpu.max,
-#      cpu.rt.max, cpu.rt.max.effective.local), the root cpu.rt.max, the /proc/stat cpu lines (steal time) and base_slice_ns.
-#   6. meta.txt is written after the profile is applied and also records: hog_cpu, ctl_cpu, grace, hogs_alive and the
-#      profile's own settings (s1_..., s2_...).
-# UNCHANGED: the victims and the hogs (SCHED_OTHER, same CPU as the victim), HOG_CGROUPS one|each, the victim and ot-loop
-# arguments, summary.txt, share.csv, ot-loop.csv and the result folder layout. E2 (a real-time hog, no budget) and E3
-# (a real-time hog inside a budget) are NOT here: they get their own scripts.
-#
-# Victims: vr = RT control loop (SCHED_FIFO 10), vn = ordinary periodic task (SCHED_OTHER). One per run.
-# usage (as root): ./e1_v3.sh <vr|vn> <number_of_hogs> [cpu]        the hogs are SCHED_OTHER and share the victim's CPU
-#   BIN=<dir with spin and ot-loop>   default <csl-workshop>/bin, built from tools/*.c when missing (needs gcc)
-#   CG=<cgroup v2 mount point>        default /sys/fs/cgroup (/cg in the QEMU guest)
-#   OUT=<result folder>               default <csl-workshop>/results/e1-<victim>-<n>-<timestamp>
-#   PROFILE=<s0|s1|s2|s3>             what is configured on the cgroups (see below)                [s0]
-#   HOG_CGROUPS=<one|each>            one = all hogs in the cgroup 'attacker'; each = hog i in its own cgroup
-#                                     'attacker<i>' (one pod per hog, as on Kubernetes)           [one]
-#   PERIOD_US, WORK_US                victim period and CPU work per cycle                        [10000, 1000]
-#   SECONDS_RUN                       length of the victim run                                    [30]
-#   GRACE                             extra seconds before a victim that does not finish is killed and the
-#                                     run recorded as STUCK                                       [10]
-#   DISTURBANCE_S                     time of the load step in the plant                          [3]
-#
-# Profiles (S1 values PROVISIONAL, not yet confirmed by the supervisors; everything is recorded in meta.txt):
-#   s0  nothing configured (all cgroups at the default weight, no limits)
-#   s1  stock tuning, vanilla kernel: victim cpu.weight S1_VICTIM_WEIGHT [1000]; every attacker group cpu.weight
-#       S1_HOG_WEIGHT [10] and cpu.max S1_HOG_CPU_MAX ["50000 100000"]
+# Profiles (the values used are recorded in meta.txt):
+#   s0  nothing configured: default weights, no limits.
+#   s1  stock tuning on the vanilla kernel: victim cpu.weight S1_VICTIM_WEIGHT [1000]; every attacker group cpu.weight
+#       S1_HOG_WEIGHT [10] and cpu.max S1_HOG_CPU_MAX ["50000 100000"].
 #   s2  HCBS kernel, no cpu.weight and no cpu.max. The root cpu.rt.max is written first, S2_ROOT_RT ["900000 1000000"], so
-#       that the kernel's admission test is active; the real-time victim vr gets S2_VICTIM_RT [auto = Q 2*WORK_US,
-#       P PERIOD_US]; the hogs and vn stay at the default 'max' (ordinary tasks have no real-time budget to give).
-#       S2_ROOT_RT=none S2_VICTIM_RT=none writes nothing (every group at 'max'): the pure control.
+#       that the kernel's admission test is active. The real-time victim vr gets S2_VICTIM_RT [auto: Q = 2*WORK_US,
+#       P = PERIOD_US]. The hogs and vn stay at 'max'. S2_ROOT_RT=none S2_VICTIM_RT=none writes nothing: the pure control.
+#   s3  S2 and S1 together on the HCBS kernel: the S2 budgets and the S1 weights and limits, same variables and defaults.
 #
 # Runs under busybox sh in the guest: no bash features, no date +%N.
 set -u

@@ -6,15 +6,13 @@
 #   s1 and s2 (the isolation recipe; the placement of the victim is part of the profile):
 #       isolcpus, nohz_full, rcu_nocbs on the isolated CPUs
 #   s0 : nothing more (the plain status quo)
+#   s3 has no line of its own: run_vm_v3.sh asks for kcmd s2.
 #
-# Values to decide are variables, so they are changed in one place and recorded in meta.txt with /proc/cmdline.
-#   ISOL_CPUS   CPUs of the guest to isolate                 [1,2]   (3 vCPUs, see run_vm.sh: 0 stays housekeeping; with 4 vCPUs use 2,3)
+# The values are variables, so they are changed in one place and recorded in meta.txt with /proc/cmdline.
+#   ISOL_CPUS   CPUs of the guest to isolate                 [1,2]   (3 vCPUs, see run_vm_v3.sh: 0 stays housekeeping; with 4 vCPUs use 2,3)
 #   HUGEPAGES   2 MB huge pages reserved at boot (0 = none)  [64]    (128 MB of the 1 GB guest; no effect expected on a CPU attack)
 #   TSC_RELIABLE 1 = add tsc=reliable                        [1]     (only matters if the tsc clocksource is used; record the clocksource)
-#   RCU_PRIO    value of rcutree.kthread_prio, empty = unset []     (open decision of plan-v3: all profiles or only E8)
-#
-# Note: with rcu_nocbs the E8 result (51.7 s against 2.1 s with rcutree.kthread_prio=20) was measured WITHOUT it:
-# rerun E8 on s1/s2 with this line before quoting it.
+#   RCU_PRIO    value of rcutree.kthread_prio, empty = unset []
 
 ISOL_CPUS=${ISOL_CPUS:-1,2}
 HUGEPAGES=${HUGEPAGES:-64}

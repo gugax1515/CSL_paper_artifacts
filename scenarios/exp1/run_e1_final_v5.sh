@@ -1,10 +1,10 @@
 #!/bin/bash
 # run_e1_final_v5.sh - the E1 matrix that goes in the paper: 4, 8 and 16 hogs, all profiles, vn and vr, 180 s, 5 boots.
 #
-# NEW file; run_matrix_v3.sh and e1_v3.sh are used unchanged (their sha256 stay valid). Like run_e1_repeat_v4.sh it only calls
-# run_matrix_v3.sh with SECONDS_RUN and a list of cells, so the run folders, logs and analysis scripts are the ones in use.
+# It only calls run_matrix_v3.sh with SECONDS_RUN and a list of cells. The run folders, the matrix logs and the analysis
+# scripts are the same as for the other experiments. The runner e1_v3.sh is hashed in every run folder (scripts.sha256).
 #
-# Why this set (see docs/test_notes.md): 30 s runs did not reach the plateau of the miss rate at 8 hogs (557 to 1551 misses of
+# Why this set: 30 s runs did not reach the plateau of the miss rate at 8 hogs (557 to 1551 misses of
 # 3000 between boots); at 180 s every boot of S0 is at 56 to 57% from the second 30 s window on. The 5 boots are kept to measure the
 # spread between boots. T=10 ms, C=1 ms. The T=2 ms cells are not part of this set.
 #

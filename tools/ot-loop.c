@@ -11,9 +11,9 @@
 /*
  * ot-loop: a periodic control loop (a PI speed controller) running against a simulated plant.
  *
- * Extends evidence/gate1c/lat.c (wake latency, response time, deadline misses) with a plant that keeps
+ * It measures the wake latency, the response time and the deadline misses of each cycle, and adds a plant that keeps
  * moving in real time, so that late cycles show up as a physical error.
- * Design and reasons: ../realistic-workload-proposal.md. Usage and metrics: README.md.
+ * At the end it prints one summary line with the metrics, and writes one row per release to the CSV file (option -o).
  *
  * One cycle:
  *   1. wake at the absolute release time and record the wake latency;

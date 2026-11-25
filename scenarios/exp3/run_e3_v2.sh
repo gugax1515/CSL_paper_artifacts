@@ -1,21 +1,20 @@
 #!/bin/bash
-# run_e3_v2.sh - E3b: the real-time hog inside a granted budget (Q, P) whose PERIOD IS SHORTER THAN THE VICTIM'S (T = 10 ms), so that under EDF
-# the attacker's server has the earlier deadline and can run first. NEW file (14-11-2026); run_e3.sh and e3.sh are unchanged (their hashes
-# are in the E3 run folders). Same chain: scenarios/exp1/run_matrix_v3.sh with EXP=exp3, results in results/exp3/ next to the E3 runs.
-# The attacker's (Q, P) cannot be forwarded into the guest, so one copy of e3.sh is written per value with only the default of ATT_RT
-# changed; here the names carry microseconds (e3_q<Q_us>p<P_us>.sh), because 1.5 ms is not a whole number of ms.
+# run_e3_v2.sh: E3b: the real-time hog inside a granted budget (Q, P) whose PERIOD IS SHORTER THAN THE VICTIM'S (T = 10 ms), so
+# that under EDF the attacker's server has the earlier deadline and can run first. Same chain as run_e3.sh: run_matrix_v3.sh with
+# EXP=exp3, results in results/exp3/. One copy of e3.sh is written per value with only the default of ATT_RT changed; the names
+# carry microseconds (e3_q<Q_us>p<P_us>.sh) because 1.5 ms is not a whole number of ms.
 #
-# Question: if the attacker runs first, does vr still meet its deadlines? Expectation (not a result): 0 misses; the response of vr grows by
-# at most the attacker's Q (p99 and max up to about 1.1 ms + Q); the control is the no-hog cell of E3 (att-30000/100000, 0 hogs).
-# Refuted if vr has any miss.
+# Question: if the attacker runs first, does vr still meet its deadlines? Expected, to be confirmed by the runs: 0 misses, and the
+# response of vr grows by at most the attacker's Q (p99 and max up to about 1.1 ms + Q). The control is the no-hog cell of E3
+# (att-30000/100000, 0 hogs). The expectation is refuted if vr has any miss.
 #
-# Part E (S2, 180 s, BOOTS [5]; each runner is one matrix call with its own warm-up; estimates):
-#   1.5/5 ms  (30 %)  vr and vn   the main case: the share of E3's 30/100 ms, with a period shorter than vr's        ~ 37 min
-#   2.5/5 ms  (50 %)  vr          does the delay grow with Q?                                                         ~ 20 min
-#   3.5/5 ms  (70 %)  vr          the largest burst at this period (20 % of vr + 70 % = 90 %, the root's limit)      ~ 20 min
-#   0.6/2 ms  (30 %)  vr          an even shorter period (more replenishments; read with care in a QEMU guest)       ~ 20 min
+# Part E (S2, 180 s, BOOTS [5]; each runner is one matrix call with its own warm-up):
+#   1.5/5 ms  (30 %)  vr and vn   the main case: the share of E3's 30/100 ms, with a period shorter than vr's   ~37 min
+#   2.5/5 ms  (50 %)  vr          does the delay grow with Q?                                                   ~20 min
+#   3.5/5 ms  (70 %)  vr          the largest burst at this period (20 % of vr + 70 % = 90 %, the root's limit)  ~20 min
+#   0.6/2 ms  (30 %)  vr          an even shorter period (more replenishments; read with care in a QEMU guest)   ~20 min
 #   about 1.6 h. DRY_RUN=1 prints the plans. SECONDS_RUN=10 BOOTS=1 is for a smoke test only.
-# Before: sudo tools/host/host_state.sh --apply on dell-1 (reset at every reboot), host idle.
+# Before: sudo tools/host/host_state.sh --apply on dell-1 (a reboot resets it), and the host idle.
 # usage: ./scenarios/exp3/run_e3_v2.sh E      nohup ./scenarios/exp3/run_e3_v2.sh E > /tmp/e3b.out 2>&1 &
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)

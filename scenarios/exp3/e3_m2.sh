@@ -18,28 +18,16 @@
 #            s1 = vanilla tuned: the nearest thing an operator can write for the same intent: cpu.max = ATT_RT on the attacker group
 #                 (plus the weights of E1). It acts on ordinary tasks only, so it is expected not to bound a FIFO hog.
 # ==================================================================================================================================
-# e3_m2.sh - E3 on two CPUs. NEW file (15-11-2026); a copy of e3.sh (kept unchanged) with three differences: the attacker cpuset is
-# ATT_CPUS (two CPUs), the N hogs are pinned round-robin to those CPUs, and the cell tag s2_hog_rt has the suffix -m2 so the analysis
-# keeps these cells apart from E3's. Same structure, same result files,
-# same watchdog (STUCK after SECONDS_RUN + GRACE), same share.csv (victim and hog CPU time once per second).
-# What is different from e2_v3.sh:
-#   1. The attacker group is written a FINITE cpu.rt.max (ATT_RT) on S2, or a cpu.max (ATT_RT) on S1. E2 left it at 'max'.
-#   2. No hog placement options: the attacker is always one group directly under the root, on the victim's CPU.
-#   3. The cell key tag s2_hog_rt in meta.txt is att-<Q>/<P> (microseconds), so the analysis keeps the cells of the sweep apart.
-#   4. The label of the run is E3-..., and meta.txt records att_rt.
-# The settings are not forwarded into the guest (run_vm_v3.sh forwards only a fixed list), so run_e3.sh writes one copy of this file
-# per value of ATT_RT with only the default of ATT_RT changed (the same way e2_par30.sh and e2_par80.sh were made).
+# e3_m2.sh: E3 on two CPUs. A copy of e3.sh with three differences: the attacker cpuset is ATT_CPUS (two CPUs), the N hogs are
+# pinned round-robin to those CPUs, and the cell tag s2_hog_rt has the suffix -m2 so the analysis keeps these cells apart from E3's.
+# Everything else is as in e3.sh (result files, watchdog, share.csv).
 #
-# Expectation (to be confirmed or refuted, not a result): on S2 the hog gets about Q/P of the CPU, vr has no misses and its p99 stays
-# close to the E2 value, vn keeps what is left (about 100 % - Q/P - the vr budget, less what the fair server takes); on S1 the hog is
-# not bounded by cpu.max and the victim is starved as in E2.
+# Expected, to be confirmed by the runs: the two hogs together take about 600 ms/s (Q/P on each CPU), vr has no misses, and vn is as
+# in E3 at 30/100 ms.
 #
 # usage (as root): ./e3_m2.sh <vr|vn> <number_of_hogs> [cpu]
-#   BIN, CG, OUT, PROFILE (s1|s2), PERIOD_US, WORK_US, SECONDS_RUN, GRACE, DISTURBANCE_S, S1_VICTIM_WEIGHT, S1_HOG_WEIGHT,
-#   S2_ROOT_RT, S2_VICTIM_RT: as in e2_v3.sh
-#   HOG_PRIO     SCHED_FIFO priority of the hog                                  [99]
-#   ATT_RT       "<runtime> <period>" in microseconds of the attacker group      [30000 100000]
-#   ATT_CPUS     CPUs of the attacker group, separated by spaces                  [1 2]
+#   Variables: as in e3.sh, plus
+#   ATT_CPUS   CPUs of the attacker group, separated by spaces                       [1 2]
 #
 # Runs under busybox sh in the guest: no bash features, no date +%N.
 

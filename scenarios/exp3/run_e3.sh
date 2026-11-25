@@ -1,18 +1,18 @@
 #!/bin/bash
-# run_e3.sh - the E3 set for the paper: a real-time hog (FIFO 99) INSIDE a granted budget (Q, P) on the victim's CPU. NEW file (10-11-2026).
-# Same launcher chain as E2: scenarios/exp1/run_matrix_v3.sh with EXP=exp3, so results go to results/exp3/ and the host checks are those of E1.
-# The runner is scenarios/exp3/e3.sh, but the attacker's (Q, P) cannot be forwarded into the guest (run_vm_v3.sh forwards a fixed list), so
-# this script writes one copy of e3.sh per value, with only the default of ATT_RT changed (e3_q<Q>p<P>.sh, Q and P in ms), the way
-# e2_par30.sh and e2_par80.sh were made. The copies are written when the script starts; their hashes end up in each run folder.
+# run_e3.sh: E3: a real-time hog (FIFO 99) INSIDE a granted budget (Q, P) on the victim's CPU. 180 s per boot, BOOTS [5].
+# It calls scenarios/exp1/run_matrix_v3.sh with EXP=exp3. The runner is e3.sh, but the attacker's (Q, P) cannot be forwarded into
+# the guest (run_vm_v3.sh forwards a fixed list of variables), so this script first writes one copy of e3.sh per value, with only
+# the default of ATT_RT changed (e3_q<Q>p<P>.sh, Q and P in ms). The hashes of the copies end up in each run folder.
 #
-# Parts (each part is one matrix call per runner, each with its own warm-up boot; 180 s per run, BOOTS [5]; estimates, a STUCK run costs 190 s):
-#   Q   attacker budget sweep on S2, P = 100 ms: Q = 10, 30, 50, 70 ms; cells vr:1 and vn:1 (the 30 ms runner also has vr:0 and vn:0 as controls)
-#       Q = 70 is the largest the root admits next to the vr budget of 20 % (90 % in total).                     ~ 4 x 37 min + 2 x 37 = 3.7 h
-#   P   attacker period sweep at 30 %: 3/10 ms and 300/1000 ms (the 30/100 ms point is in Q); cells vr:1 and vn:1                   ~ 2 x 37 = 1.2 h
-#   S   the same intent on vanilla (S1): cpu.max 30/100 on the attacker group (does not act on a FIFO task); cells vr:1, vn:1        ~ 37 min
-#   all Q P S (about 5.5 h). DRY_RUN=1 prints the plans.
-# Expectation (not a result): on S2 the hog stays at or below Q/P, vr has no misses; on S1 the hog is not bounded, the victim is starved.
-# Before: sudo tools/host/host_state.sh --apply on dell-1 (reset at every reboot), host idle.
+# Parts (one matrix call per runner, each with its own warm-up boot; a STUCK run costs 190 s):
+#   Q  attacker budget sweep on S2 with P = 100 ms: Q = 10, 30, 50, 70 ms; cells vr:1 and vn:1 (the 30 ms runner also has vr:0 and
+#      vn:0 as controls). Q = 70 is the largest the root admits next to the vr budget of 20 % (90 % in total).   ~3.7 h
+#   P  attacker period sweep at 30 %: 3/10 ms and 300/1000 ms (the 30/100 ms point is in Q); cells vr:1 and vn:1   ~1.2 h
+#   S  the same intent on vanilla (S1): cpu.max 30/100 on the attacker group, which does not act on a FIFO task; cells vr:1, vn:1   ~37 min
+#   all  Q P S (about 5.5 h). DRY_RUN=1 prints the plans.
+# Expected, to be confirmed by the runs: on S2 the hog stays at or below Q/P and vr has no misses; on S1 the hog is not bounded
+# and the victim is starved.
+# Before: sudo tools/host/host_state.sh --apply on dell-1 (a reboot resets it), and the host idle.
 # usage: ./scenarios/exp3/run_e3.sh <Q|P|S|all>      nohup ./scenarios/exp3/run_e3.sh all > /tmp/e3.out 2>&1 &
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)

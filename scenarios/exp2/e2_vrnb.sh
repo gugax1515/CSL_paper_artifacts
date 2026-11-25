@@ -1,14 +1,14 @@
 #!/bin/sh
-# e2_vrnb.sh = e2_v3.sh with S2_VICTIM_RT=none: vr is a max group under the root, no budget of its own; hog max under the root.
-
-# ==================================================================================================================================
-# QUICK GUIDE (added 10-11-2026; comments only, no code below was changed)
+# e2_vrnb.sh: E2 with the victim without a budget: vr is a 'max' group under the root, in the root queue with the hog, which is also a 'max' group.
+# Built on e2.sh (see its header for the profiles, the control cgroup, the hog check, the watchdog and the result files), with two
+# more options: HOG_PLACE=parent (the hog in a 'max' group under a finite parent kp) and VICTIM_PLACE=kp (the victim group inside kp,
+# next to the hog, so that both share one finite budget and the victim has none of its own). S3 is E1 only and is not accepted here.
+# The cell tag s2_hog_rt gets -vnb (victim without budget) and -vshared.
 #
-# What this script does, in one run (one QEMU guest boot):
-#   1. read the settings (environment variables, defaults below);  2. check them;  3. build the cgroups;  4. apply the profile;
-#   5. start N real-time hogs, then the victim (ot-loop);  6. wait for the victim, or declare it STUCK;  7. write the result files.
+# This is the control for "the protection of E2 on S2 comes from the victim's own (Q, P), not from the kernel or the parent".
+# Expected, to be confirmed by the runs: vr is starved, as on S0.
 #
-# The cgroup layouts it can build (kp = a group with a FINITE budget, written HOG_PARENT_RT; "max" = no budget of its own):
+# The cgroup layouts it can build (kp = a group with a FINITE budget, HOG_PARENT_RT; "max" = no budget of its own):
 #
 #   HOG_PLACE=max, VICTIM_PLACE=root          HOG_PLACE=parent, VICTIM_PLACE=root       HOG_PLACE=parent, VICTIM_PLACE=kp
 #   (the main E2 case)                        (hog under a finite parent)               (victim and hog share the parent)
@@ -20,54 +20,14 @@
 #
 #   HOG_PLACE=root: no attacker group, the hog stays in the root cgroup (a control).
 #
-# Where each setting is used:  SECTION 1 settings -> SECTION 2 checks -> SECTION 3 functions -> SECTION 4 main sequence.
-# ==================================================================================================================================
-# e2_v3.sh - E2: real-time hogs (SCHED_FIFO 99) with no finite budget against the real-time victim vr, under S0, S1 and S2 (S3 is E1 only and is not accepted here).
+# usage (as root): ./e2_vrnb.sh <vr|vn> <number_of_hogs> [cpu]
+#   Variables: as in e2.sh, plus
+#   HOG_PLACE      max = hog group left at 'max' under the root; root = hog in the root cgroup; parent = hog group at 'max' under kp   [max]
+#   VICTIM_PLACE   root = victim group under the root; kp = inside kp, next to the hog (needs HOG_PLACE=parent)              [root]
+#   HOG_PARENT_RT  "<runtime> <period>" of kp when HOG_PLACE=parent                                                           [30000 100000]
+#   S2_VICTIM_RT   budget of the victim group on S2; none = no budget of its own (default here)                               [none]
 #
-# VERSION 3 (10-11-2026), e2.sh and e2_v2.sh are kept unchanged (their hashes are in the run folders of the first E2 runs). ADDED to v2:
-# VICTIM_PLACE=kp puts the victim group INSIDE the group kp (HOG_PLACE=parent), next to the hog, so that victim and hog share one finite
-# parent budget and the victim has none of its own (use S2_VICTIM_RT=none). With S2_VICTIM_RT=none and the default placement the victim is
-# a 'max' group under the root, in the root queue with the hog. Both are the controls that show that the protection of E2 on S2 comes from
-# the victim's own (Q, P), not from the kernel or the parent. The cell key tag s2_hog_rt gets -vnb (victim without budget) and -vshared.
-# Expectation (to be confirmed, not a result): both cases starve vr, as on S0.
-# v2 text follows. VERSION 2 of e2.sh: ADDED: HOG_PLACE=parent, the hog in a
-# group left at 'max' that sits under a group with a FINITE budget (HOG_PARENT_RT, default "30000 100000"), as in the node architecture
-# where every level has a budget: a 'max' group runs on the budget of its nearest finite ancestor, so the hog is bounded by that parent.
-# Needs profile s2 (cpu.rt.max). Everything else is e2.sh unchanged.
-#
-# e2.sh, quoted: built on scenarios/exp1/e1_v3.sh (which is kept unchanged). The profiles, the control cgroup, the hog check, the
-# GRACE watchdog, the state snapshots and the result files are those of e1_v3.sh. What is different:
-#   1. The hogs are SCHED_FIFO, priority HOG_PRIO [99] (spin <cpu> <prio>), on the victim's CPU. The victim is vr (FIFO 10, the
-#      case E2 is about) or vn (ordinary periodic task: what an ordinary workload keeps while an RT hog runs, the limit of the design).
-#      N = 0 is the control: the victim alone, same session and same host as the cells with hogs.
-#      HOG_PLACE=max (default) puts the hog in a group of its own that is left at 'max'; HOG_PLACE=root leaves it in the root cgroup
-#      (a control: the notes read that a 'max' group directly under the root runs on the root queue, this checks it). With root there
-#      is no attacker group, so the S1 weights and limits do not apply to the hog.
-#   2. The hog groups are never given a real-time budget: on S2 they stay at 'max' directly under the root, whose
-#      cpu.rt.max is finite. This is the case E2 asks about (an RT task without a finite budget).
-#   3. STUCK. A hog above the victim keeps it from running, and a starved task only dies when it runs, so a kill -9 on the victim
-#      alone would leave the script waiting. The hogs are killed first, then the victim; state-after.txt is written BEFORE the
-#      kill, so it shows the starved state.
-#   4. The label of the run is E2-..., and meta.txt records hog_prio (the analysis reads it to tell these runs from E1's).
-# Run it in the guest with the launcher of the other experiments (the runner is copied as /e1.sh, /init is the one of exp1):
-#     EXP=exp2 RUNNER=e2.sh scenarios/exp1/run_matrix_v3.sh vanilla s0 5 vr:1:10000:1000:one:s0 ...
-#     EXP=exp2 RUNNER=e2.sh tools/qemu/run_vm_v3.sh vanilla s0 vr 1
-#
-# Expectation (docs/paper_notes.md, E2; to be confirmed or refuted, not a result): on S0 and S1 the victim does not finish
-# (STUCK); on S2 the hog sits in a 'max' group and is not throttled, so what the victim keeps is the thing being measured, not
-# assumed. Check sched_rt_runtime_us in state-before.txt: the default 950000 lets the kernel throttle a FIFO hog, and then the
-# victim may run a little instead of being STUCK.
-#
-# usage (as root): ./e2.sh <vr|vn> <number_of_hogs> [cpu]
-#   BIN, CG, OUT, PROFILE (s0|s1|s2), HOG_CGROUPS (one|each), PERIOD_US, WORK_US, SECONDS_RUN, GRACE, DISTURBANCE_S,
-#   S1_VICTIM_WEIGHT, S1_HOG_WEIGHT, S1_HOG_CPU_MAX, S2_ROOT_RT, S2_VICTIM_RT: as in e1_v3.sh (same defaults; only vr gets a budget)
-#   HOG_PRIO                          SCHED_FIFO priority of the hogs                             [99]
-#   HOG_PLACE                         max = hog group left at 'max' under the root; root = hog in the root cgroup;
-#                                     parent = hog group at 'max' under the group kp, which has cpu.rt.max HOG_PARENT_RT [max]
-#   VICTIM_PLACE                      root = victim group under the root; kp = inside kp, next to the hog (v3) [root]
-#   HOG_PARENT_RT                     "<runtime> <period>" of kp when HOG_PLACE=parent        [30000 100000]
-#                                     (root 90 % minus the vr budget of 20 %: a kp above 70 % is refused with vr)
-#
+# Where each setting is used: SECTION 1 settings, SECTION 2 checks, SECTION 3 functions, SECTION 4 main sequence.
 # Runs under busybox sh in the guest: no bash features, no date +%N.
 
 ########################################################################################################################

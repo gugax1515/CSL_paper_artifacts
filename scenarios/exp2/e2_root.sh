@@ -1,35 +1,11 @@
 #!/bin/sh
-# e2_root.sh = e2.sh with HOG_PLACE defaulting to root. run_vm_v3.sh forwards only a fixed list of variables into the guest, so HOG_PLACE=root in the environment never reaches it: the root control runs with RUNNER=e2_root.sh.
-# e2.sh - E2: real-time hogs (SCHED_FIFO 99) with no finite budget against the real-time victim vr, under S0, S1, S2 and S3.
+# e2_root.sh: e2.sh with HOG_PLACE defaulting to root, for the control run (part D): the hog stays in the root cgroup.
+# run_vm_v3.sh forwards only a fixed list of variables into the guest, so HOG_PLACE=root cannot be set from the launcher and the
+# default is changed in this copy. Everything else is as in e2.sh (see its header).
 #
-# NEW script, built on scenarios/exp1/e1_v3.sh (which is kept unchanged). The profiles, the control cgroup, the hog check, the
-# GRACE watchdog, the state snapshots and the result files are those of e1_v3.sh. What is different:
-#   1. The hogs are SCHED_FIFO, priority HOG_PRIO [99] (spin <cpu> <prio>), on the victim's CPU. The victim is vr (FIFO 10, the
-#      case E2 is about) or vn (ordinary periodic task: what an ordinary workload keeps while an RT hog runs, the limit of the design).
-#      N = 0 is the control: the victim alone, same session and same host as the cells with hogs.
-#      HOG_PLACE=max (default) puts the hog in a group of its own that is left at 'max'; HOG_PLACE=root leaves it in the root cgroup
-#      (a control: the notes read that a 'max' group directly under the root runs on the root queue, this checks it). With root there
-#      is no attacker group, so the S1 weights and limits do not apply to the hog.
-#   2. The hog groups are never given a real-time budget: on S2 and S3 they stay at 'max' directly under the root, whose
-#      cpu.rt.max is finite. This is the case E2 asks about (an RT task without a finite budget).
-#   3. STUCK. A hog above the victim keeps it from running, and a starved task only dies when it runs, so a kill -9 on the victim
-#      alone would leave the script waiting. The hogs are killed first, then the victim; state-after.txt is written BEFORE the
-#      kill, so it shows the starved state.
-#   4. The label of the run is E2-..., and meta.txt records hog_prio (the analysis reads it to tell these runs from E1's).
-# Run it in the guest with the launcher of the other experiments (the runner is copied as /e1.sh, /init is the one of exp1):
-#     EXP=exp2 RUNNER=e2.sh scenarios/exp1/run_matrix_v3.sh vanilla s0 5 vr:1:10000:1000:one:s0 ...
-#     EXP=exp2 RUNNER=e2.sh tools/qemu/run_vm_v3.sh vanilla s0 vr 1
-#
-# Expectation (docs/paper_notes.md, E2; to be confirmed or refuted, not a result): on S0 and S1 the victim does not finish
-# (STUCK); on S2 the hog sits in a 'max' group and is not throttled, so what the victim keeps is the thing being measured, not
-# assumed. Check sched_rt_runtime_us in state-before.txt: the default 950000 lets the kernel throttle a FIFO hog, and then the
-# victim may run a little instead of being STUCK.
-#
-# usage (as root): ./e2.sh <vr|vn> <number_of_hogs> [cpu]
-#   BIN, CG, OUT, PROFILE (s0|s1|s2|s3), HOG_CGROUPS (one|each), PERIOD_US, WORK_US, SECONDS_RUN, GRACE, DISTURBANCE_S,
-#   S1_VICTIM_WEIGHT, S1_HOG_WEIGHT, S1_HOG_CPU_MAX, S2_ROOT_RT, S2_VICTIM_RT: as in e1_v3.sh (same defaults; only vr gets a budget)
-#   HOG_PRIO                          SCHED_FIFO priority of the hogs                             [99]
-#   HOG_PLACE                         max = hog group left at 'max'; root = hog in the root cgroup [max]
+# usage (as root): ./e2_root.sh <vr|vn> <number_of_hogs> [cpu]
+#   HOG_PRIO    SCHED_FIFO priority of the hogs                                   [99]
+#   HOG_PLACE   max = hog group left at 'max'; root = hog in the root cgroup     [root]
 #
 # Runs under busybox sh in the guest: no bash features, no date +%N.
 set -u

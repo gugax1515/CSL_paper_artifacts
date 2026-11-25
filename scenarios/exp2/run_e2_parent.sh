@@ -1,12 +1,14 @@
 #!/bin/bash
-# run_e2_parent.sh - E2 variant: the unbudgeted RT hog (FIFO 99, group left at 'max') sits under a group with a FINITE budget (kp).
+# run_e2_parent.sh: E2 variant: the unbudgeted RT hog (FIFO 99, group left at 'max') sits under a group with a FINITE budget (kp).
+# Called by run_e2_v2.sh for part P.
 #
-# NEW file. Calls scenarios/exp1/run_matrix_v3.sh with EXP=exp2 and a runner per parent size (the placement is chosen by the runner
-# file because run_vm_v3.sh does not forward other variables into the guest). Profile S2 only (cpu.rt.max), 180 s, BOOTS [5].
-# Question: a bypass that leaves the hog without a budget of its own lands under a restrictive ancestor; is the damage bounded by that
-# ancestor's budget? A 'max' group runs on the budget of its nearest finite ancestor.
-#   P30  kp = 30 ms / 100 ms:  vr:1 and vn:1                       (2 cells)   ~35 min
-#   P80  kp = 80 ms / 100 ms:  vn:1 only (with vr the victim's 20 % plus 80 % exceeds the root's 90 % and the write is refused)   ~17 min
+# It calls scenarios/exp1/run_matrix_v3.sh with EXP=exp2 and one runner per parent size (the runner file chooses the placement
+# because run_vm_v3.sh does not forward other variables into the guest). Profile S2 only (cpu.rt.max), 180 s, BOOTS [5].
+# Question: is the damage of a hog without a budget of its own bounded by the budget of its parent? A 'max' group runs on the
+# budget of its nearest finite ancestor.
+#   P30  kp = 30 ms / 100 ms  vr:1 and vn:1 (2 cells, runner e2_par30.sh)   ~35 min
+#   P80  kp = 80 ms / 100 ms  vn:1 only (runner e2_par80.sh; with vr the victim's 20 % plus 80 % exceeds the root's 90 %
+#        and the write is refused)   ~17 min
 #   all  P30 then P80 (~52 min)
 # usage: ./scenarios/exp2/run_e2_parent.sh <P30|P80|all>      DRY_RUN=1 prints the plans
 set -u
