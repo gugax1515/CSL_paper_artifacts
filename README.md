@@ -15,8 +15,8 @@ Everything ran in QEMU guests on one host (a Dell PowerEdge R210, called `dell-1
 | `lib/boot.sh` | The kernel command line of each profile. |
 | `kernels/` | `hcbs.info`, `vanilla.info`, `config-hcbs`, `config-vanilla`: what was built, with hashes. |
 | `scenarios/exp1`, `exp2`, `exp3` | The guest scripts (runners) and the launchers of each experiment. |
-| `results/exp1`, `exp2`, `exp3` | One folder per run, plus the matrix logs. |
-| `analysis/` | `table_e1.py`, `table_e2.py`, `table_e3.py` (the paper tables), `summarize.py` (one table of all cells, median and min to max over the boots), `crosscheck.py` (run selection, and a check of the CPU time and throttling counters). |
+| `results/exp1`, `exp2`, `exp3` | One folder per run, plus the matrix logs and one `summary.xlsx` per experiment. |
+| `analysis/` | `table_e1.py`, `table_e2.py`, `table_e3.py` (the paper tables), `summarize.py` (one table of all cells, median and min to max over the boots), `summarize_xlsx.py` with its helper `ot_loop.py` (the same cells as an Excel workbook, with the standard deviation across boots), `crosscheck.py` (run selection, and a check of the CPU time and throttling counters). |
 
 The profiles: **S0** vanilla `PREEMPT_RT`, untuned. **S1** the same kernel with cgroup weights, `cpu.max` and CPU isolation. **S2** the HCBS kernel with budgets (`cpu.rt.max`). **S3** S2 plus the S1 settings (E1 only).
 
@@ -143,6 +143,16 @@ A run folder holds `summary.txt` (the victim's releases, skipped releases, misse
 - `summary.txt` has the response statistics, or a line `STUCK victim did not finish`. A STUCK run is a result: the victim was starved.
 - The raw `serial.log` ends with `== done`. It is not part of this repository (see below).
 
+### Summary workbooks
+
+Each experiment has a workbook, `results/exp1/summary.xlsx`, `results/exp2/summary.xlsx` and `results/exp3/summary.xlsx`, written with `python3 analysis/summarize_xlsx.py results/exp1` (and the same for `exp2` and `exp3`; it needs `openpyxl`). The sheets:
+- **cells:** one row per cell. For each metric (releases, misses, wake-up and response percentiles, CPU time of the victim and the hogs) the columns are the median, minimum, maximum and sample standard deviation across the boots, and the standard deviation as a percentage of the median. This is where the paper's "minimum, maximum and standard deviation across boots" are. The tables of the paper use only the median and the miss and p99 columns.
+- **compare:** one row per test, with a few metrics of the profiles side by side.
+- **left out:** the run folders that were not counted (warm-up boots, failed hogs, failed pinning, incomplete summary), with the reason.
+- **samples:** the mean, standard deviation and coefficient of variation over every release of every boot. It is built from the raw `ot-loop.csv` files, which are not in this repository, so here the sheet has a row per cell with empty values.
+
+The runs counted are the ones of the tables: 140 for E1, 88 for E2 and 135 for E3 (the run counts of the table above). `summarize.py` prints only the median and the min to max, with no standard deviation.
+
 ## Checking the scripts against the runs
 
 Every run folder has a `scripts.sha256` with the SHA-256 of the files that ran: the runner, `init.sh`, `run_vm_v3.sh`, `boot.sh`, `spin.c` and `ot-loop.c`. From the repository root, at the tag `as-run`:
@@ -152,7 +162,7 @@ git checkout as-run
 find results -name scripts.sha256 | sort | while read f; do sha256sum -c --quiet "$f" || echo "FAIL $f"; done
 ```
 
-No output means every file matches. At the tag there are 386 run folders, and all of them match. The `main` branch has one more commit, which only shortens comments in the scripts, so the scripts there have other hashes. The check above is valid at `as-run`. To see that the second commit changed only comments, run `git diff as-run main -- scenarios tools`.
+No output means every file matches. At the tag there are 386 run folders, and all of them match. The `main` branch has two more commits. The second only shortens comments in the scripts, so the scripts there have other hashes. The third adds the summary workbooks (see "Summary workbooks") and changes no script. The check above is valid at `as-run`. To see that the second commit changed only comments, run `git diff as-run main -- scenarios tools`.
 
 The four runners `e3_q10p100.sh`, `e3_q30p100.sh`, `e3_q50p100.sh` and `e3_q70p100.sh` are written by `run_e3.sh` from `e3.sh`. They were not stored with the data, so they were regenerated with the same command and checked against the recorded hashes. They match.
 
@@ -162,13 +172,13 @@ Two more checks:
 
 ## Two versions of the scripts
 
-The repository has two commits. The tag `as-run` holds the scripts exactly as they ran, so the hashes in every `scripts.sha256` match it. The `main` branch adds one commit on top, and it changes only comments in those scripts. The code of the runners, the launchers, `init.sh`, `run_vm_v3.sh`, `lib/boot.sh`, `spin.c` and `ot-loop.c` is the same in both. We checked that by comparing each script with its comments removed.
+The repository has three commits. The tag `as-run` (the first) holds the scripts exactly as they ran, so the hashes in every `scripts.sha256` match it. The `main` branch adds two commits on top. The second changes only comments in those scripts. The third adds the summary workbooks (`analysis/summarize_xlsx.py`, `analysis/ot_loop.py` and `results/exp*/summary.xlsx`) and a README section, and changes no script. The code of the runners, the launchers, `init.sh`, `run_vm_v3.sh`, `lib/boot.sh`, `spin.c` and `ot-loop.c` is the same in both. We checked that by comparing each script with its comments removed.
 
 What the second commit does to the comments:
 - **Shortened and summarized.** The headers had grown over the weeks, with each new script version quoting the one before it. They now say what the script does, how to call it, its variables and what it expects. The history of earlier versions and pointers to files outside this repository are gone.
 - **Corrected after more research.** Some statements in the first headers were wrong or out of date. For example, the E2 headers said that the default `sched_rt_runtime_us` of 950000 lets the kernel throttle a FIFO hog. On the kernel used here the real-time throttle no longer exists (the fair server replaced it in 6.12) and `state-before.txt` shows `sched_rt_runtime_us` = 1000000. Other examples: the default of `HOGS_LIST` in `run_matrix_v3.sh`, which the header gave differently from the code; the default runner named in `run_vm_v3.sh`; and the claim that the matrix launcher was "used unchanged" with a "valid sha256", while its hash is not recorded in the run folders.
 
-The files that no run hashes (`analysis/`, `tools/kernel/`, `tools/host/`) were cleaned before the first commit, so they are the same in both. The folders were also arranged for publication: the E1 results are in `results/exp1`, and older script versions and runs that no table uses were left out.
+The files that no run hashes (`analysis/`, `tools/kernel/`, `tools/host/`) were cleaned before the first commit, so they are the same in the first two commits. The folders were also arranged for publication: the E1 results are in `results/exp1`, and older script versions and runs that no table uses were left out.
 
 To see what the second commit changed, run `git diff as-run main -- scenarios tools lib`. Every changed line is a comment, or a code line that gained a comment at its end (a few in `run_vm_v3.sh`).
 
@@ -216,7 +226,7 @@ Dell PowerEdge R210 (Intel Xeon X3440, 16 GB), Ubuntu 26.04 host with QEMU 10.2.
 ### Limits of the record
 
 - **BIOS state.** The `host-state.txt` files of E1 (`results/exp1`, 4 Nov) were written by an earlier version of `host_state.sh` that had no BIOS section. The later runs (`exp2` and `exp3`) show Hyper-Threading off and a core clock of about 2527 MHz. In every file that has the section, the turbo line says `msr 0x1a0: not read`, so the turbo state is not recorded by the script. The BIOS settings were set by hand.
-- **Raw files.** `ot-loop.csv` (one row per release) and the guest console `serial.log` are not in this repository. The tables are built without them: the p99 and the miss counts come from `summary.txt`, which the victim program wrote in the guest from its own per-release data.
+- **Raw files.** `ot-loop.csv` (one row per release) and the guest console `serial.log` are not in this repository. The tables are built without them: the p99 and the miss counts come from `summary.txt`, which the victim program wrote in the guest from its own per-release data. The `samples` sheet of the workbooks needs them and is empty here.
 - **HCBS source.** The source tree at `b68e26104` is not stored here, only patch 0002 and the configs. `build_hcbs.sh` builds from a local git checkout of the HCBS repository that contains this commit (`SRC`), so the kernel can be rebuilt only while the commit can be fetched by its hash.
 - **Second machine and beat test.** The limitation paragraph of the paper (8 hogs, 10 ms) rests on runs that are not in this repository: the repeat of one E1 cell on a second machine of the same model (about 7100 misses against about 9500), and three runs of 180 s per cell with 7 hogs, 9 hogs and a period of 10.3 ms. The groups of three misses and the 50 ms spacing were read from their per-release records. The length of the scheduler's turn (about 12 ms for 8 hogs) is an estimate, not a measurement.
 - **RCU side check.** A separate test of why an ordinary victim stops next to an unbudgeted hog (`results/exp2fs`) is not in the paper tables and not in this repository.
